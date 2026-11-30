@@ -7,8 +7,9 @@ Simula la operacion simultanea de:
     validando 0 pedidos duplicados y latencia p95 < 300 ms en LAN.
 """
 
-import uuid
+import os
 import random
+import uuid
 from locust import HttpUser, task, between
 
 
@@ -17,9 +18,12 @@ class MozoTabletLanUser(HttpUser):
     token = None
 
     def on_start(self):
+        usuario = os.environ.get("LOADTEST_USER", "mozo_01")
+        clave = os.environ.get("LOADTEST_PASS", "password123")
+        terminal = os.environ.get("LOADTEST_TERMINAL", "TERM-01")
         resp = self.client.post(
             "/api/v1/auth/login",
-            json={"username": "mozo1", "password": "password123"},
+            json={"usuario": usuario, "clave": clave, "terminal_codigo": terminal},
             name="POST /api/v1/auth/login",
         )
         if resp.status_code == 200:
@@ -56,13 +60,9 @@ class MozoTabletLanUser(HttpUser):
         req_id = f"lan-chaos-{uuid.uuid4()}"
         payload = {
             "mesa_id": None,
-            "mozo_id": 1,
-            "clientes": 1,
-            "para_llevar": True,
             "tipo_pedido": "PARA_LLEVAR",
             "cliente_nombre": "Cliente Carga LAN",
             "client_request_id": req_id,
-            "notas": "Prueba de carga y caos LAN",
             "items": [
                 {
                     "producto_id": 1,
