@@ -1,5 +1,21 @@
-?? docs/evidencias/PRB-46/04-git.txt
-commit d567da6c7c30e2ba6cfabfe66d24d0bf14ac333d
+ M docs/evidencias/PRB-46/04-git.txt
+ M docs/evidencias/PRB-46/CIERRE.md
+commit fb5467c05f66d62fa47073aea81256621b1c4aae
+Author: maxmunoz-debug <max.munoz@tecsup.edu.pe>
+Date:   Mon Nov 30 17:05:14 2026 -0500
+
+    fix(PRB-46): limpiar bloqueos en BD y memoria entre tests, usar EntityGraph LAZY y aislar logout H6
+
+ docs/evidencias/PRB-46/02-green-mvn-verify.txt     | 236 ++++++++++-----------
+ docs/evidencias/PRB-46/03-live-postgres-h5-h6.txt  |  25 ++-
+ .../com/lacasablanca/backend/model/SesionMozo.java |   4 +-
+ .../backend/repository/SesionMozoRepository.java   |   8 +
+ .../lacasablanca/backend/service/AuthService.java  |   9 +
+ .../backend/controller/AuthControllerTest.java     |  52 ++++-
+ .../controller/AuthRolesPinIntegrationTest.java    |   6 +
+ 7 files changed, 202 insertions(+), 138 deletions(-)
+
+commit 6b738c6193d3e9a5a03ba631db3bfac2421bf529
 Author: maxmunoz-debug <max.munoz@tecsup.edu.pe>
 Date:   Mon Nov 30 16:13:39 2026 -0500
 
@@ -9,20 +25,12 @@ Date:   Mon Nov 30 16:13:39 2026 -0500
  docs/evidencias/PRB-46/01-red-h5-h6.txt            | 454 +++++++++++++++++++++
  docs/evidencias/PRB-46/02-green-mvn-verify.txt     | 381 +++++++++++++++++
  docs/evidencias/PRB-46/03-live-postgres-h5-h6.txt  |  31 ++
+ docs/evidencias/PRB-46/04-git.txt                  |  28 ++
  docs/evidencias/PRB-46/CIERRE.md                   |  39 ++
  .../com/lacasablanca/backend/model/SesionMozo.java |   4 +-
  .../backend/security/JwtAuthenticationFilter.java  |   1 +
  .../com/lacasablanca/backend/security/JwtUtil.java |  23 ++
  .../lacasablanca/backend/service/AuthService.java  | 100 ++++-
  .../backend/controller/AuthControllerTest.java     |  68 +++
- 10 files changed, 1101 insertions(+), 5 deletions(-)
-
-commit 01d18a22be96c8a00a1ce0d98f943d56add68416
-Merge: e06b236 c388cf6
-Author: Max <max.munoz@tecsup.edu.pe>
-Date:   Fri Nov 20 15:43:33 2026 -0500
-
-    Merge pull request #16 from Error-404-Cevicheria-Casa-Blanca/feature/PRB-113-114-ci-verify-y-runbook
-    
-    ci(PRB-113, PRB-114, PRB-22): workflow mvn verify + JaCoCo 0.8.13 (80.81%), auditoría branch protection y runbook B08
+ 11 files changed, 1129 insertions(+), 5 deletions(-)
 EXIT=0
