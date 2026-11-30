@@ -1,0 +1,13 @@
+=== [PRB-66] Iniciando Restore desde C:\CasaBlanca\backups\db\casablanca_20261130_152255.dump hacia BD 'casablanca_rollback_test' ===
+Verificando integridad de tablas restauradas en 'casablanca_rollback_test'...
+  tabla   | registros 
+----------+-----------
+ mesa     |        13
+ usuario  |         5
+ producto |         5
+ pedido   |         0
+ pago     |         0
+(5 filas)
+
+=== Restore y verificacion completados ===
+EXIT=0

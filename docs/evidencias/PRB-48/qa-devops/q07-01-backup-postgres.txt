@@ -1,0 +1,22 @@
+[2026-11-30 15:30:54] === INICIO DE BACKUP AUTOMATICO (BD: casablanca) ===
+[2026-11-30 15:30:54] Ejecutando pg_dump -Fc hacia: C:\CasaBlanca\backups\db\casablanca_20261130_153054.dump
+[2026-11-30 15:30:54] OK: Dump generado (59097 bytes) SHA256=4EE4F681A8B48E6BBA59567171D0754DD090899CD54AFA762D641A5B596297DA
+[2026-11-30 15:30:54] INFO: Carpeta media (C:\CasaBlanca\admin-django\media) no encontrada en este entorno; omitiendo zip de media.
+[2026-11-30 15:30:54] === BACKUP FINALIZADO EXITOSAMENTE ===
+
+Name                            Length LastWriteTime
+----                            ------ -------------
+casablanca_20261130_152255.dump  59049 30/11/2026 03:22:56 p. m.
+casablanca_20261130_153054.dump  59097 30/11/2026 03:30:54 p. m.
+
+[2026-11-30 15:22:55] === INICIO DE BACKUP AUTOMATICO (BD: casablanca) ===
+[2026-11-30 15:22:55] Ejecutando pg_dump -Fc hacia: C:\CasaBlanca\backups\db\casablanca_20261130_152255.dump
+[2026-11-30 15:22:56] OK: Dump generado (59049 bytes) SHA256=FE88495AE0B1FAF79ECE69C1DF9585DCD033F437680F12A05B0DC00FA8CABB84
+[2026-11-30 15:22:56] INFO: Carpeta media (C:\CasaBlanca\admin-django\media) no encontrada en este entorno; omitiendo zip de media.
+[2026-11-30 15:22:56] === BACKUP FINALIZADO EXITOSAMENTE ===
+[2026-11-30 15:30:54] === INICIO DE BACKUP AUTOMATICO (BD: casablanca) ===
+[2026-11-30 15:30:54] Ejecutando pg_dump -Fc hacia: C:\CasaBlanca\backups\db\casablanca_20261130_153054.dump
+[2026-11-30 15:30:54] OK: Dump generado (59097 bytes) SHA256=4EE4F681A8B48E6BBA59567171D0754DD090899CD54AFA762D641A5B596297DA
+[2026-11-30 15:30:54] INFO: Carpeta media (C:\CasaBlanca\admin-django\media) no encontrada en este entorno; omitiendo zip de media.
+[2026-11-30 15:30:54] === BACKUP FINALIZADO EXITOSAMENTE ===
+EXIT=0

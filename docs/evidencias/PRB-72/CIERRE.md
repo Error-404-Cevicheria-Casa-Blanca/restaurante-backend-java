@@ -2,8 +2,8 @@
 
 - **Issue Jira:** `PRB-72`
 - **Responsable:** Julio Alexander Pérez Muñoz
-- **Rama:** `feature/PRB-70-71-72-cierre`
-- **Estado:** PENDIENTE DE VERIFICACIÓN (APK release firmado generado y verificado; pendiente ejecución de pruebas de rollback con salida cruda de terminal en PostgreSQL/Windows y tablet ADB)
+- **Rama:** `feature/PRB-72-46-qa-devops-evidencias`
+- **Estado:** PARCIALMENTE VERIFICADO (Simulacro de rollback backend + PostgreSQL 17.12 ejecutado y verificado; `04-apk-rollback.txt` NO VERIFICADO por ausencia de tablet física USB)
 
 ---
 
@@ -25,9 +25,10 @@
 - [x] `docs/evidencias/PRB-72/08-manifest-release.txt`: Manifiesto compilado con `android:networkSecurityConfig` y sin `usesCleartextTraffic="true"`.
 - [x] `docs/evidencias/PRB-72/09-network-security-config.txt`: XML compilado (`res/8G.xml` / `xml/network_security_config`) con `base-config cleartextTrafficPermitted="false"` y `domain-config` exclusivo para `192.168.1.10`.
 
-## 3. Salidas Crudas de Rollback Pendientes (Entorno Windows / PostgreSQL / Tablet Física)
-- [ ] `docs/evidencias/PRB-72/01-rollback.txt`: Salida de ejecución de `rollback-release.ps1`.
-- [ ] `docs/evidencias/PRB-72/02-restore.txt`: Salida de `restore-casablanca.ps1` sobre la BD destino `casablanca_rollback_test` / `casablanca`.
-- [ ] `docs/evidencias/PRB-72/03-health.txt`: Verificación de `GET /api/v1/health` post-rollback (`status=ok, db=connected`).
-- [ ] `docs/evidencias/PRB-72/04-apk-rollback.txt`: Salida de `adb install -r -d` y `adb shell dumpsys package` confirmando `versionCode`.
-- [ ] `docs/evidencias/PRB-72/05-db-check.txt`: Verificación de tablas en `casablanca_rollback_test`.
+## 3. Salidas Crudas de Rollback (Entorno Windows / PostgreSQL 17.12)
+- [x] `docs/evidencias/PRB-72/00b-backup-pre-rollback.txt`: Dump pre-rollback real con `backup-casablanca.ps1` (`59049` bytes, SHA-256 `FE88495AE0B1FAF79ECE69C1DF9585DCD033F437680F12A05B0DC00FA8CABB84`, `EXIT=0`).
+- [x] `docs/evidencias/PRB-72/01-rollback.txt`: Ejecución de `rollback-release.ps1` restaurando `.jar` previo y BD `casablanca` (`EXIT=0`; sin servicio Windows registrado en este entorno, el `.jar` restaurado se arrancó manualmente a continuación).
+- [x] `docs/evidencias/PRB-72/02-restore.txt`: Ejecución de `restore-casablanca.ps1` sobre `casablanca_rollback_test` (`mesa=13`, `usuario=5`, `producto=5`, `pedido=0`, `pago=0`, `EXIT=0`).
+- [x] `docs/evidencias/PRB-72/03-health.txt`: Verificación de `GET /api/v1/health` (`{"status":"UP","db":"UP","version":"0.2.0"}`, HTTP `200`) y `GET /api/v1/version` (`EXIT=0`).
+- [ ] `docs/evidencias/PRB-72/04-apk-rollback.txt`: **NO VERIFICADO** (`adb devices -l` sin dispositivo/tablet física conectada por USB para `adb install -r -d`).
+- [x] `docs/evidencias/PRB-72/05-db-check.txt`: Verificación `psql` de 7 tablas en `casablanca_rollback_test` (`mesa=13`, `usuario=5`, `producto=5`, `terminal=2`, `turno=2`, `pedido=0`, `pago=0`, `EXIT=0`).
