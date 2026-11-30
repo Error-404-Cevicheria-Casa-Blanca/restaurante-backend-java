@@ -3,6 +3,7 @@
 - **Versión de Release:** `v2.0.0-prod`
 - **Fecha de Corte / Go-Live:** Noviembre 2026
 - **Ventana de War Room:** 21/11 al 24/11
+- **Alineación técnica (Versión y PostgreSQL):** Aunque el handoff inicial mencionaba `v0.1.0` y PostgreSQL 16, el equipo definió **`v2.0.0-prod`** como versión oficial de Go-Live y validó la compatibilidad y las evidencias crudas sobre **PostgreSQL 17.12** (instalado en el entorno Windows de producción/QA).
 
 ---
 
@@ -13,7 +14,7 @@
 | **Backend Spring Boot 3.3 (Java 17)** | `backend-0.0.1-SNAPSHOT.jar` (`v2.0.0-prod`) | `mvn clean verify` (Suite de `117` tests unitarios/integración, Checkstyle `0` violaciones, SpotBugs `0` bugs) | `C:\CasaBlanca\backend\restaurante-backend.jar` |
 | **Panel Admin & KDS Django** | Release `v2.0.0-prod` + `V2__produccion.sql` | `python manage.py check --deploy` + Waitress `:8000` | `C:\CasaBlanca\admin-django\` |
 | **App Tablets Android (Kotlin)** | `app-release-signed.apk` (`v2.0.0-prod`) | `./gradlew assembleRelease` (firmado con keystore de producción) | Instalado en las 2 tablets de salón |
-| **Base de Datos PostgreSQL 16** | Snapshot pre-release `casablanca_pre_golive.dump` | `scripts/backup/backup-casablanca.ps1` | `C:\CasaBlanca\backups\db\` |
+| **Base de Datos PostgreSQL 17.12** | Snapshot pre-release `casablanca_pre_golive.dump` | `scripts/backup/backup-casablanca.ps1` | `C:\CasaBlanca\backups\db\` |
 
 ---
 
@@ -37,7 +38,8 @@ Se validó el procedimiento completo de vuelta atrás (`scripts/deploy/rollback-
 - [x] Pruebas de carga y caos superadas (`p95 = 64 ms < 300 ms`, `0` duplicados).
 - [ ] UAT firmada por el dueño (pendiente de sesión presencial y firma física).
 - [ ] Capacitación operativa completada con lista de asistencia firmada y manual impreso en caja.
-- [ ] Prueba de rollback ejecutada y verificada con salida cruda de terminal (`01-rollback.txt`, `02-restore.txt`, `03-health.txt`, `04-apk-rollback.txt`).
+- [x] Rollback de backend y base de datos (`casablanca_rollback_test` y `casablanca`) ejecutado y verificado con salidas crudas (`docs/evidencias/PRB-72/01-rollback.txt`, `02-restore.txt`, `03-health.txt`, `05-db-check.txt`).
+- [ ] Rollback de APK en tablet física vía ADB (`docs/evidencias/PRB-72/04-apk-rollback.txt` — **NO VERIFICADO**, pendiente de tablet física conectada por USB).
 
 ---
 
