@@ -1,0 +1,28 @@
+?? docs/evidencias/PRB-46/04-git.txt
+commit d567da6c7c30e2ba6cfabfe66d24d0bf14ac333d
+Author: maxmunoz-debug <max.munoz@tecsup.edu.pe>
+Date:   Mon Nov 30 16:13:39 2026 -0500
+
+    fix(PRB-46): resolver H5 (/auth/me multi-terminal por token) y H6 (cerrar sesion_mozo en logout)
+
+ docs/contratos/API-v1.md                           |   5 +
+ docs/evidencias/PRB-46/01-red-h5-h6.txt            | 454 +++++++++++++++++++++
+ docs/evidencias/PRB-46/02-green-mvn-verify.txt     | 381 +++++++++++++++++
+ docs/evidencias/PRB-46/03-live-postgres-h5-h6.txt  |  31 ++
+ docs/evidencias/PRB-46/CIERRE.md                   |  39 ++
+ .../com/lacasablanca/backend/model/SesionMozo.java |   4 +-
+ .../backend/security/JwtAuthenticationFilter.java  |   1 +
+ .../com/lacasablanca/backend/security/JwtUtil.java |  23 ++
+ .../lacasablanca/backend/service/AuthService.java  | 100 ++++-
+ .../backend/controller/AuthControllerTest.java     |  68 +++
+ 10 files changed, 1101 insertions(+), 5 deletions(-)
+
+commit 01d18a22be96c8a00a1ce0d98f943d56add68416
+Merge: e06b236 c388cf6
+Author: Max <max.munoz@tecsup.edu.pe>
+Date:   Fri Nov 20 15:43:33 2026 -0500
+
+    Merge pull request #16 from Error-404-Cevicheria-Casa-Blanca/feature/PRB-113-114-ci-verify-y-runbook
+    
+    ci(PRB-113, PRB-114, PRB-22): workflow mvn verify + JaCoCo 0.8.13 (80.81%), auditoría branch protection y runbook B08
+EXIT=0

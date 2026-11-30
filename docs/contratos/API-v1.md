@@ -86,6 +86,11 @@ Headers: `Authorization: Bearer <token>`
 }
 ```
 - 401: Sin token o token revocado (`{"mensaje": "No autorizado: Token JWT requerido o inválido"}`).
+- **Multi-terminal por token (PRB-46 / H5 — CONFIRMADO 30/11/2026)**: Cuando se inicia sesión con `terminal_codigo`, el JWT incluye los claims `sesion_id` y `terminal_codigo`, y solo se cierran las sesiones previas del usuario en esa misma terminal (sin cerrar sesiones activas del usuario en otras terminales). `GET /api/v1/auth/me` resuelve `terminal` y `turno` a partir de la `SesionMozo` vinculada al token JWT, garantizando que cada tablet conserve su propia terminal aunque compartan el mismo usuario.
+
+## POST /api/v1/auth/logout  (PRB-54 / PRB-46 H6)
+Headers: `Authorization: Bearer <token>`
+- 204 No Content **[CONFIRMADO PRB-46 / H6 — 30/11/2026]**: Cierra la `SesionMozo` asociada al token (`sesion_mozo.fin = NOW()`) y revoca el token JWT en `token_revocado` (cualquier uso posterior del token en endpoints protegidos responde `401 Unauthorized`).
 
 ## GET /api/v1/mesas  (HU-02)
 - 200 **[CONFIRMADO]**: lista JSON con `id`, `numero`, `capacidad`, `ubicacion`, `estado`.

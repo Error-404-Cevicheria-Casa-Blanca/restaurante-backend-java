@@ -2,7 +2,11 @@ package com.lacasablanca.backend.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lacasablanca.backend.dto.LoginRequest;
+import com.lacasablanca.backend.model.SesionMozo;
+import com.lacasablanca.backend.repository.SesionMozoRepository;
 import com.lacasablanca.backend.security.JwtUtil;
+import java.util.List;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +34,9 @@ class AuthControllerTest {
 
     @Autowired
     private JwtUtil jwtUtil;
+
+    @Autowired
+    private SesionMozoRepository sesionMozoRepository;
 
     @Test
     @DisplayName("PE-9 E1: Login exitoso con {usuario, clave} retorna 200 y {token, tipo, usuario:{id, nombre, rol}}")
@@ -144,5 +151,66 @@ class AuthControllerTest {
                 .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.mensaje").exists());
+    }
+
+    @Test
+    @DisplayName("PRB-46 H5: Dos tokens del mismo usuario en TERM-01 y TERM-02 conservan su propia terminal en GET /auth/me")
+    void prb46H5AuthMeMultiTerminalConservaTerminalPorToken() throws Exception {
+        LoginRequest reqTerm1 = new LoginRequest("mozo_01", "password123", "TERM-01");
+        String resA = mockMvc.perform(post("/api/v1/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(reqTerm1)))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        String tokenA = objectMapper.readTree(resA).get("token").asText();
+
+        LoginRequest reqTerm2 = new LoginRequest("mozo_01", "password123", "TERM-02");
+        String resB = mockMvc.perform(post("/api/v1/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(reqTerm2)))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        String tokenB = objectMapper.readTree(resB).get("token").asText();
+
+        mockMvc.perform(get("/api/v1/auth/me")
+                .header("Authorization", "Bearer " + tokenA))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.terminal.codigo").value("TERM-01"))
+                .andExpect(jsonPath("$.usuario.terminal.codigo").value("TERM-01"));
+
+        mockMvc.perform(get("/api/v1/auth/me")
+                .header("Authorization", "Bearer " + tokenB))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.terminal.codigo").value("TERM-02"))
+                .andExpect(jsonPath("$.usuario.terminal.codigo").value("TERM-02"));
+    }
+
+    @Test
+    @DisplayName("PRB-46 H6: POST /api/v1/auth/logout cierra la SesionMozo del token (fin no nulo) y revoca el token")
+    void prb46H6LogoutCierraSesionMozoYRevocaToken() throws Exception {
+        LoginRequest req = new LoginRequest("mozo_02", "password123", "TERM-02");
+        String res = mockMvc.perform(post("/api/v1/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(req)))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        String token = objectMapper.readTree(res).get("token").asText();
+        int usuarioId = objectMapper.readTree(res).get("usuario").get("id").asInt();
+
+        List<SesionMozo> antes = sesionMozoRepository.findByUsuarioIdAndFinIsNull(usuarioId);
+        Assertions.assertFalse(antes.isEmpty(), "Debe existir SesionMozo activa antes del logout");
+
+        mockMvc.perform(post("/api/v1/auth/logout")
+                .header("Authorization", "Bearer " + token))
+                .andExpect(status().isNoContent());
+
+        List<SesionMozo> despues = sesionMozoRepository.findByUsuarioIdAndFinIsNull(usuarioId);
+        boolean sigueAbiertaEnTerm02 = despues.stream()
+                .anyMatch(s -> s.getTerminal() != null && "TERM-02".equals(s.getTerminal().getCodigo()));
+        Assertions.assertFalse(sigueAbiertaEnTerm02, "La SesionMozo de TERM-02 debe quedar con fin != null tras logout");
+
+        mockMvc.perform(get("/api/v1/auth/me")
+                .header("Authorization", "Bearer " + token))
+                .andExpect(status().isUnauthorized());
     }
 }

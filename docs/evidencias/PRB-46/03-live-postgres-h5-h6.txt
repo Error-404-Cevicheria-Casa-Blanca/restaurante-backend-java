@@ -1,0 +1,31 @@
+=== 1) HEALTHCHECK ===
+{
+  "status": "UP",
+  "db": "UP",
+  "version": "0.2.0",
+  "uptime_seg": 89
+}
+DELETE 3
+
+=== 2) VERIFICACION H5 (/auth/me multi-terminal) ===
+tokenA.terminal = TERM-01   # esperado TERM-01
+tokenB.terminal = TERM-02   # esperado TERM-02
+
+=== 3) TABLA sesion_mozo ANTES DE LOGOUT (ambas sesiones activas con fin IS NULL) ===
+ id | username | terminal |            inicio             | fin 
+----+----------+----------+-------------------------------+-----
+  4 | mozo_01  | TERM-01  | 2026-11-30 16:10:23.833364-05 | 
+  5 | mozo_01  | TERM-02  | 2026-11-30 16:10:25.559523-05 | 
+(2 filas)
+
+
+=== 4) VERIFICACION H6 (POST /auth/logout cierra sesion_mozo del token) ===
+
+
+ id | username | terminal |            inicio             |              fin              
+----+----------+----------+-------------------------------+-------------------------------
+  4 | mozo_01  | TERM-01  | 2026-11-30 16:10:23.833364-05 | 2026-11-30 16:10:27.096497-05
+  5 | mozo_01  | TERM-02  | 2026-11-30 16:10:25.559523-05 | 2026-11-30 16:10:27.647934-05
+(2 filas)
+
+EXIT=0

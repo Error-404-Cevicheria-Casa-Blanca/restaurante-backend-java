@@ -46,6 +46,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         null,
                         Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + rol))
                 );
+                auth.setDetails(claims);
                 SecurityContextHolder.getContext().setAuthentication(auth);
             } catch (ExpiredJwtException ex) {
                 // Regla D9 (HU-01 E3): Token JWT expirado al consumir endpoint protegido -> 403 Forbidden
