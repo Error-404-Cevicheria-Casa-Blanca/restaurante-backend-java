@@ -413,6 +413,15 @@ public class AuthService {
     public void limpiarBloqueos() {
         intentosFallidosPorUsuario.clear();
         bloqueoHastaPorUsuario.clear();
+        if (usuarioRepository != null) {
+            for (Usuario u : usuarioRepository.findAll()) {
+                if (u.getBloqueadoHasta() != null || u.getIntentosFallidos() > 0) {
+                    u.setBloqueadoHasta(null);
+                    u.setIntentosFallidos(0);
+                    usuarioRepository.save(u);
+                }
+            }
+        }
     }
 
     private void verificarCuentaNoBloqueada(String username) {

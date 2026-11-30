@@ -134,15 +134,13 @@ Auditor�a concluida.
 [INFO] Copying 1 resource from src\main\resources to target\classes
 [INFO] 
 [INFO] --- compiler:3.14.1:compile (default-compile) @ backend ---
-[INFO] Recompiling the module because of changed source code.
-[INFO] Compiling 92 source files with javac [debug parameters release 17] to target\classes
+[INFO] Nothing to compile - all classes are up to date.
 [INFO] 
 [INFO] --- resources:3.3.1:testResources (default-testResources) @ backend ---
 [INFO] Copying 1 resource from src\test\resources to target\test-classes
 [INFO] 
 [INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ backend ---
-[INFO] Recompiling the module because of changed dependency.
-[INFO] Compiling 26 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] Nothing to compile - all classes are up to date.
 [INFO] 
 [INFO] --- surefire:3.5.6:test (default-test) @ backend ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -151,8 +149,8 @@ Auditor�a concluida.
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.lacasablanca.backend.ApplicationContextTest
-16:03:44.863 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.lacasablanca.backend.ApplicationContextTest]: ApplicationContextTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-16:03:45.816 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.ApplicationContextTest
+16:59:41.571 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.lacasablanca.backend.ApplicationContextTest]: ApplicationContextTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:59:41.819 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.ApplicationContextTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -163,19 +161,19 @@ Auditor�a concluida.
 
  :: Spring Boot ::               (v3.5.16)
 
-2026-11-30 16:03:50.419 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
-2026-11-30 16:03:50.691 [main] INFO  c.l.backend.ApplicationContextTest - Starting ApplicationContextTest using Java 24.0.2 with PID 31072 (started by LENOVO in D:\Error_404\restaurante-backend-java)
-2026-11-30 16:03:50.697 [main] INFO  c.l.backend.ApplicationContextTest - The following 1 profile is active: "test"
-2026-11-30 16:03:57.070 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-30 16:03:57.616 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 484 ms. Found 15 JPA repository interfaces.
-2026-11-30 16:04:00.974 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-11-30 16:04:01.415 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.53.Final
-2026-11-30 16:04:01.645 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2026-11-30 16:04:03.685 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-30 16:04:03.853 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-11-30 16:04:05.263 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
-2026-11-30 16:04:05.272 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-11-30 16:04:05.714 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+2026-11-30 16:59:43.171 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-11-30 16:59:43.272 [main] INFO  c.l.backend.ApplicationContextTest - Starting ApplicationContextTest using Java 24.0.2 with PID 25116 (started by LENOVO in D:\Error_404\restaurante-backend-java)
+2026-11-30 16:59:43.273 [main] INFO  c.l.backend.ApplicationContextTest - The following 1 profile is active: "test"
+2026-11-30 16:59:45.042 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-30 16:59:45.271 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 203 ms. Found 15 JPA repository interfaces.
+2026-11-30 16:59:46.351 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-30 16:59:46.495 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-11-30 16:59:46.571 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-11-30 16:59:47.282 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-30 16:59:47.342 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-11-30 16:59:47.839 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
+2026-11-30 16:59:47.842 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-11-30 16:59:47.986 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
 	Database driver: undefined/unknown
 	Database version: 2.3.232
@@ -183,28 +181,28 @@ Auditor�a concluida.
 	Isolation level: undefined/unknown
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-11-30 16:04:13.413 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-11-30 16:04:13.902 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-30 16:04:15.807 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-11-30 16:04:20.505 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-30 16:04:21.652 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+2026-11-30 16:59:50.636 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-30 16:59:50.820 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-30 16:59:51.365 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-30 16:59:52.883 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-30 16:59:53.339 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
 
-Using generated security password: 5c3a1a2d-19bc-4648-bb7e-d3995f43fcc2
+Using generated security password: f826cb3a-78df-47e6-ac61-668c1f6b8bac
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2026-11-30 16:04:21.684 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-11-30 16:04:23.645 [main] INFO  c.l.backend.ApplicationContextTest - Started ApplicationContextTest in 36.406 seconds (process running for 41.597)
+2026-11-30 16:59:53.353 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-30 16:59:54.130 [main] INFO  c.l.backend.ApplicationContextTest - Started ApplicationContextTest in 11.918 seconds (process running for 14.745)
 Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
 WARNING: A Java agent has been loaded dynamically (C:\Users\LENOVO\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
 WARNING: Dynamic loading of agents will be disallowed by default in a future release
-Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 42.47 s -- in com.lacasablanca.backend.ApplicationContextTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.57 s -- in com.lacasablanca.backend.ApplicationContextTest
 [INFO] Running com.lacasablanca.backend.controller.AuthControllerTest
-2026-11-30 16:04:26.878 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:04:27.693 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.AuthControllerTest
+2026-11-30 16:59:55.805 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 16:59:55.889 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.AuthControllerTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -215,17 +213,17 @@ Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot lo
 
  :: Spring Boot ::               (v3.5.16)
 
-2026-11-30 16:04:27.888 [main] INFO  c.l.b.controller.AuthControllerTest - Starting AuthControllerTest using Java 24.0.2 with PID 31072 (started by LENOVO in D:\Error_404\restaurante-backend-java)
-2026-11-30 16:04:27.889 [main] INFO  c.l.b.controller.AuthControllerTest - The following 1 profile is active: "test"
-2026-11-30 16:04:29.543 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-30 16:04:29.620 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 72 ms. Found 15 JPA repository interfaces.
-2026-11-30 16:04:30.040 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-11-30 16:04:30.047 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2026-11-30 16:04:30.075 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-30 16:04:30.077 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
-2026-11-30 16:04:30.081 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:testdb user=SA
-2026-11-30 16:04:30.082 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
-2026-11-30 16:04:30.084 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+2026-11-30 16:59:55.934 [main] INFO  c.l.b.controller.AuthControllerTest - Starting AuthControllerTest using Java 24.0.2 with PID 25116 (started by LENOVO in D:\Error_404\restaurante-backend-java)
+2026-11-30 16:59:55.935 [main] INFO  c.l.b.controller.AuthControllerTest - The following 1 profile is active: "test"
+2026-11-30 16:59:56.334 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-30 16:59:56.380 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 42 ms. Found 15 JPA repository interfaces.
+2026-11-30 16:59:56.572 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-30 16:59:56.576 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-11-30 16:59:56.593 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-30 16:59:56.594 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+2026-11-30 16:59:56.596 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:testdb user=SA
+2026-11-30 16:59:56.608 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+2026-11-30 16:59:56.611 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
 	Database driver: undefined/unknown
 	Database version: 2.3.232
@@ -233,111 +231,111 @@ Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot lo
 	Isolation level: undefined/unknown
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-11-30 16:04:30.501 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-11-30 16:04:30.716 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-30 16:04:31.505 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-30 16:04:31.779 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+2026-11-30 16:59:56.789 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-30 16:59:56.844 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-30 16:59:57.083 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-30 16:59:57.176 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
 
-Using generated security password: 3abbc889-5158-4a07-8765-b26bfc016fa3
+Using generated security password: a3b8819e-4489-429c-8142-d7fb1bfdd897
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2026-11-30 16:04:31.784 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-11-30 16:04:32.378 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
-2026-11-30 16:04:32.378 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
-2026-11-30 16:04:32.381 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
-2026-11-30 16:04:32.410 [main] INFO  c.l.b.controller.AuthControllerTest - Started AuthControllerTest in 4.695 seconds (process running for 50.362)
-[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.35 s -- in com.lacasablanca.backend.controller.AuthControllerTest
+2026-11-30 16:59:57.178 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-30 16:59:57.455 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-30 16:59:57.455 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-30 16:59:57.457 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2026-11-30 16:59:57.474 [main] INFO  c.l.b.controller.AuthControllerTest - Started AuthControllerTest in 1.578 seconds (process running for 18.089)
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.350 s -- in com.lacasablanca.backend.controller.AuthControllerTest
 [INFO] Running com.lacasablanca.backend.controller.AuthRolesPinIntegrationTest
-2026-11-30 16:04:37.219 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.AuthRolesPinIntegrationTest]: AuthRolesPinIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:04:37.242 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.AuthRolesPinIntegrationTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.054 s -- in com.lacasablanca.backend.controller.AuthRolesPinIntegrationTest
+2026-11-30 17:00:00.156 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.AuthRolesPinIntegrationTest]: AuthRolesPinIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:00.160 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.AuthRolesPinIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.336 s -- in com.lacasablanca.backend.controller.AuthRolesPinIntegrationTest
 [INFO] Running com.lacasablanca.backend.controller.CategoriaControllerTest
-2026-11-30 16:04:41.280 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.CategoriaControllerTest]: CategoriaControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:04:41.292 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.CategoriaControllerTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.497 s -- in com.lacasablanca.backend.controller.CategoriaControllerTest
+2026-11-30 17:00:02.494 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.CategoriaControllerTest]: CategoriaControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:02.499 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.CategoriaControllerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.236 s -- in com.lacasablanca.backend.controller.CategoriaControllerTest
 [INFO] Running com.lacasablanca.backend.controller.EstadoItemPedidoIntegrationTest
-2026-11-30 16:04:41.827 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.EstadoItemPedidoIntegrationTest]: EstadoItemPedidoIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:04:41.863 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.EstadoItemPedidoIntegrationTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.832 s -- in com.lacasablanca.backend.controller.EstadoItemPedidoIntegrationTest
+2026-11-30 17:00:02.732 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.EstadoItemPedidoIntegrationTest]: EstadoItemPedidoIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:02.736 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.EstadoItemPedidoIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.353 s -- in com.lacasablanca.backend.controller.EstadoItemPedidoIntegrationTest
 [INFO] Running com.lacasablanca.backend.controller.HealthCheckIntegrationTest
-2026-11-30 16:04:47.668 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.HealthCheckIntegrationTest]: HealthCheckIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:04:47.676 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.HealthCheckIntegrationTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.154 s -- in com.lacasablanca.backend.controller.HealthCheckIntegrationTest
+2026-11-30 17:00:06.086 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.HealthCheckIntegrationTest]: HealthCheckIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:06.089 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.HealthCheckIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.lacasablanca.backend.controller.HealthCheckIntegrationTest
 [INFO] Running com.lacasablanca.backend.controller.ImpresionPrecuentaIntegrationTest
-2026-11-30 16:04:47.834 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.ImpresionPrecuentaIntegrationTest]: ImpresionPrecuentaIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:04:47.848 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.ImpresionPrecuentaIntegrationTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.379 s -- in com.lacasablanca.backend.controller.ImpresionPrecuentaIntegrationTest
+2026-11-30 17:00:06.124 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.ImpresionPrecuentaIntegrationTest]: ImpresionPrecuentaIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:06.126 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.ImpresionPrecuentaIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.650 s -- in com.lacasablanca.backend.controller.ImpresionPrecuentaIntegrationTest
 [INFO] Running com.lacasablanca.backend.controller.MesaCobroIntegrationTest
-2026-11-30 16:04:49.212 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.MesaCobroIntegrationTest]: MesaCobroIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:04:49.219 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.MesaCobroIntegrationTest
-[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.161 s -- in com.lacasablanca.backend.controller.MesaCobroIntegrationTest
+2026-11-30 17:00:06.776 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.MesaCobroIntegrationTest]: MesaCobroIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:06.778 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.MesaCobroIntegrationTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.168 s -- in com.lacasablanca.backend.controller.MesaCobroIntegrationTest
 [INFO] Running com.lacasablanca.backend.controller.MesaConflicto409IntegrationTest
-2026-11-30 16:04:54.377 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.MesaConflicto409IntegrationTest]: MesaConflicto409IntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:04:54.386 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.MesaConflicto409IntegrationTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.545 s -- in com.lacasablanca.backend.controller.MesaConflicto409IntegrationTest
+2026-11-30 17:00:09.948 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.MesaConflicto409IntegrationTest]: MesaConflicto409IntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:09.952 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.MesaConflicto409IntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.398 s -- in com.lacasablanca.backend.controller.MesaConflicto409IntegrationTest
 [INFO] Running com.lacasablanca.backend.controller.MesaControllerTest
-2026-11-30 16:04:54.925 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.MesaControllerTest]: MesaControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:04:54.931 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.MesaControllerTest
-[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.027 s -- in com.lacasablanca.backend.controller.MesaControllerTest
+2026-11-30 17:00:10.348 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.MesaControllerTest]: MesaControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:10.351 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.MesaControllerTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.445 s -- in com.lacasablanca.backend.controller.MesaControllerTest
 [INFO] Running com.lacasablanca.backend.controller.MesaDivisionFusionTransferenciaIntegrationTest
-2026-11-30 16:04:57.961 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.MesaDivisionFusionTransferenciaIntegrationTest]: MesaDivisionFusionTransferenciaIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:04:57.967 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.MesaDivisionFusionTransferenciaIntegrationTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.409 s -- in com.lacasablanca.backend.controller.MesaDivisionFusionTransferenciaIntegrationTest
+2026-11-30 17:00:12.796 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.MesaDivisionFusionTransferenciaIntegrationTest]: MesaDivisionFusionTransferenciaIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:12.800 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.MesaDivisionFusionTransferenciaIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.833 s -- in com.lacasablanca.backend.controller.MesaDivisionFusionTransferenciaIntegrationTest
 [INFO] Running com.lacasablanca.backend.controller.ModificadoresPedidoIntegrationTest
-2026-11-30 16:04:59.369 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.ModificadoresPedidoIntegrationTest]: ModificadoresPedidoIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:04:59.373 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.ModificadoresPedidoIntegrationTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.458 s -- in com.lacasablanca.backend.controller.ModificadoresPedidoIntegrationTest
+2026-11-30 17:00:13.631 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.ModificadoresPedidoIntegrationTest]: ModificadoresPedidoIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:13.635 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.ModificadoresPedidoIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.335 s -- in com.lacasablanca.backend.controller.ModificadoresPedidoIntegrationTest
 [INFO] Running com.lacasablanca.backend.controller.PedidoControllerTest
-2026-11-30 16:04:59.835 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.PedidoControllerTest]: PedidoControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:04:59.845 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.PedidoControllerTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.384 s -- in com.lacasablanca.backend.controller.PedidoControllerTest
+2026-11-30 17:00:13.970 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.PedidoControllerTest]: PedidoControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:13.974 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.PedidoControllerTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.180 s -- in com.lacasablanca.backend.controller.PedidoControllerTest
 [INFO] Running com.lacasablanca.backend.controller.PedidoExtensionComandaIntegrationTest
-2026-11-30 16:05:01.220 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.PedidoExtensionComandaIntegrationTest]: PedidoExtensionComandaIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:05:01.225 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.PedidoExtensionComandaIntegrationTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.603 s -- in com.lacasablanca.backend.controller.PedidoExtensionComandaIntegrationTest
+2026-11-30 17:00:15.151 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.PedidoExtensionComandaIntegrationTest]: PedidoExtensionComandaIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:15.154 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.PedidoExtensionComandaIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.352 s -- in com.lacasablanca.backend.controller.PedidoExtensionComandaIntegrationTest
 [INFO] Running com.lacasablanca.backend.controller.PedidoIdempotenciaAnulacionIntegrationTest
-2026-11-30 16:05:01.844 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.PedidoIdempotenciaAnulacionIntegrationTest]: PedidoIdempotenciaAnulacionIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:05:01.849 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.PedidoIdempotenciaAnulacionIntegrationTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.289 s -- in com.lacasablanca.backend.controller.PedidoIdempotenciaAnulacionIntegrationTest
+2026-11-30 17:00:15.507 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.PedidoIdempotenciaAnulacionIntegrationTest]: PedidoIdempotenciaAnulacionIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:15.511 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.PedidoIdempotenciaAnulacionIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.188 s -- in com.lacasablanca.backend.controller.PedidoIdempotenciaAnulacionIntegrationTest
 [INFO] Running com.lacasablanca.backend.controller.PedidoParaLlevarDeliveryIntegrationTest
-2026-11-30 16:05:03.124 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.PedidoParaLlevarDeliveryIntegrationTest]: PedidoParaLlevarDeliveryIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:05:03.126 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.PedidoParaLlevarDeliveryIntegrationTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.319 s -- in com.lacasablanca.backend.controller.PedidoParaLlevarDeliveryIntegrationTest
+2026-11-30 17:00:16.695 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.PedidoParaLlevarDeliveryIntegrationTest]: PedidoParaLlevarDeliveryIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:16.697 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.PedidoParaLlevarDeliveryIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.309 s -- in com.lacasablanca.backend.controller.PedidoParaLlevarDeliveryIntegrationTest
 [INFO] Running com.lacasablanca.backend.controller.ProductoControllerTest
-2026-11-30 16:05:03.444 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.ProductoControllerTest]: ProductoControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:05:03.448 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.ProductoControllerTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.440 s -- in com.lacasablanca.backend.controller.ProductoControllerTest
+2026-11-30 17:00:17.005 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.ProductoControllerTest]: ProductoControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:17.013 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.ProductoControllerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.501 s -- in com.lacasablanca.backend.controller.ProductoControllerTest
 [INFO] Running com.lacasablanca.backend.controller.SecurityHardeningIntegrationTest
-2026-11-30 16:05:03.886 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.SecurityHardeningIntegrationTest]: SecurityHardeningIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:05:03.889 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.SecurityHardeningIntegrationTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.214 s -- in com.lacasablanca.backend.controller.SecurityHardeningIntegrationTest
+2026-11-30 17:00:17.511 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.controller.SecurityHardeningIntegrationTest]: SecurityHardeningIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:17.515 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.controller.SecurityHardeningIntegrationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in com.lacasablanca.backend.controller.SecurityHardeningIntegrationTest
 [INFO] Running com.lacasablanca.backend.FlujoRestauranteIntegrationTest
-2026-11-30 16:05:04.113 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.FlujoRestauranteIntegrationTest]: FlujoRestauranteIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:05:04.128 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.FlujoRestauranteIntegrationTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.378 s -- in com.lacasablanca.backend.FlujoRestauranteIntegrationTest
+2026-11-30 17:00:17.588 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.FlujoRestauranteIntegrationTest]: FlujoRestauranteIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:17.592 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.FlujoRestauranteIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.219 s -- in com.lacasablanca.backend.FlujoRestauranteIntegrationTest
 [INFO] Running com.lacasablanca.backend.MesaConcurrenciaTest
-2026-11-30 16:05:04.494 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.MesaConcurrenciaTest]: MesaConcurrenciaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:05:04.496 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.MesaConcurrenciaTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in com.lacasablanca.backend.MesaConcurrenciaTest
+2026-11-30 17:00:17.808 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.MesaConcurrenciaTest]: MesaConcurrenciaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:17.809 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.MesaConcurrenciaTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.lacasablanca.backend.MesaConcurrenciaTest
 [INFO] Running com.lacasablanca.backend.PedidoRollbackTest
-2026-11-30 16:05:04.577 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.PedidoRollbackTest]: PedidoRollbackTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-30 16:05:04.580 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.PedidoRollbackTest
-2026-11-30 16:05:04.639 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 22001, SQLState: 22001
-2026-11-30 16:05:04.639 [main] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - Valor demasiado largo para la columna "NOTAS CHARACTER VARYING(255)": "'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (300)"
+2026-11-30 17:00:17.839 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.lacasablanca.backend.PedidoRollbackTest]: PedidoRollbackTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 17:00:17.840 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.lacasablanca.backend.BackendApplication for test class com.lacasablanca.backend.PedidoRollbackTest
+2026-11-30 17:00:17.866 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 22001, SQLState: 22001
+2026-11-30 17:00:17.866 [main] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - Valor demasiado largo para la columna "NOTAS CHARACTER VARYING(255)": "'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (300)"
 Value too long for column "NOTAS CHARACTER VARYING(255)": "'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (300)"; SQL statement:
 insert into detalle_pedido (cantidad,estado_item,modificadores_json,notas,pedido_id,precio_unitario,producto_id,subtotal,id) values (?,?,?,?,?,?,?,?,default) [22001-232]
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.098 s -- in com.lacasablanca.backend.PedidoRollbackTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in com.lacasablanca.backend.PedidoRollbackTest
 [INFO] Running com.lacasablanca.backend.service.AuthServiceTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.697 s -- in com.lacasablanca.backend.service.AuthServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.598 s -- in com.lacasablanca.backend.service.AuthServiceTest
 [INFO] Running com.lacasablanca.backend.service.CategoriaServiceTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.330 s -- in com.lacasablanca.backend.service.CategoriaServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.163 s -- in com.lacasablanca.backend.service.CategoriaServiceTest
 [INFO] Running com.lacasablanca.backend.service.MesaServiceTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.112 s -- in com.lacasablanca.backend.service.MesaServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.178 s -- in com.lacasablanca.backend.service.MesaServiceTest
 [INFO] Running com.lacasablanca.backend.service.PedidoServiceTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.347 s -- in com.lacasablanca.backend.service.PedidoServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.508 s -- in com.lacasablanca.backend.service.PedidoServiceTest
 [INFO] Running com.lacasablanca.backend.service.ProductoServiceTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in com.lacasablanca.backend.service.ProductoServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.lacasablanca.backend.service.ProductoServiceTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -375,7 +373,7 @@ insert into detalle_pedido (cantidad,estado_item,modificadores_json,notas,pedido
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  03:18 min
-[INFO] Finished at: 2026-11-30T16:06:11-05:00
+[INFO] Total time:  01:04 min
+[INFO] Finished at: 2026-11-30T17:00:37-05:00
 [INFO] ------------------------------------------------------------------------
 EXIT=0

@@ -14,6 +14,7 @@ import com.lacasablanca.backend.model.Mesa;
 import com.lacasablanca.backend.repository.MesaRepository;
 import com.lacasablanca.backend.repository.PedidoRepository;
 import com.lacasablanca.backend.service.AuthService;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -79,6 +80,11 @@ class AuthRolesPinIntegrationTest {
             m.setFechaCierre(null);
             mesaRepository.save(m);
         }
+    }
+
+    @AfterEach
+    void tearDown() {
+        authService.limpiarBloqueos();
     }
 
     private String loginPorPin(String usuario, String pin) throws Exception {
