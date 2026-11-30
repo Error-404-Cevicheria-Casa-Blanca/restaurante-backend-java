@@ -38,6 +38,29 @@ public class JwtUtil {
         return generarTokenConExpiracion(usuarioId, username, rol, expirationMs);
     }
 
+    public String generarTokenConSesion(Integer usuarioId,
+                                        String username,
+                                        String rol,
+                                        Integer sesionId,
+                                        String terminalCodigo) {
+        Date now = new Date();
+        Date exp = new Date(now.getTime() + expirationMs);
+        io.jsonwebtoken.JwtBuilder builder = Jwts.builder()
+                .id(UUID.randomUUID().toString())
+                .subject(String.valueOf(usuarioId))
+                .claim("nombre", username)
+                .claim("rol", rol)
+                .issuedAt(now)
+                .expiration(exp);
+        if (sesionId != null) {
+            builder.claim("sesion_id", sesionId);
+        }
+        if (terminalCodigo != null && !terminalCodigo.isBlank()) {
+            builder.claim("terminal_codigo", terminalCodigo);
+        }
+        return builder.signWith(getSigningKey()).compact();
+    }
+
     public String generarTokenConExpiracion(Integer usuarioId, String username, String rol, long customExpirationMs) {
         Date now = new Date();
         Date exp = new Date(now.getTime() + customExpirationMs);

@@ -163,7 +163,45 @@ public class AuthService {
         Terminal terminalAsignada = null;
         Turno turnoAsignado = obtenerTurnoActual();
 
-        if (sesionMozoRepository != null) {
+        Integer sesionIdClaim = null;
+        String terminalCodigoClaim = null;
+        if (authentication.getDetails() instanceof io.jsonwebtoken.Claims claims) {
+            sesionIdClaim = claims.get("sesion_id", Integer.class);
+            terminalCodigoClaim = claims.get("terminal_codigo", String.class);
+        }
+
+        if (sesionIdClaim != null && sesionMozoRepository != null) {
+            Optional<SesionMozo> optPorId = sesionMozoRepository.findById(sesionIdClaim);
+            if (optPorId.isPresent()) {
+                terminalAsignada = optPorId.get().getTerminal();
+                if (optPorId.get().getTurno() != null) {
+                    turnoAsignado = optPorId.get().getTurno();
+                }
+            }
+        }
+
+        if (terminalAsignada == null && terminalCodigoClaim != null && !terminalCodigoClaim.isBlank()) {
+            if (sesionMozoRepository != null) {
+                List<SesionMozo> activas = sesionMozoRepository.findByUsuarioIdAndFinIsNull(u.getId());
+                for (SesionMozo s : activas) {
+                    if (s.getTerminal() != null && terminalCodigoClaim.equals(s.getTerminal().getCodigo())) {
+                        terminalAsignada = s.getTerminal();
+                        if (s.getTurno() != null) {
+                            turnoAsignado = s.getTurno();
+                        }
+                        break;
+                    }
+                }
+            }
+            if (terminalAsignada == null && terminalRepository != null) {
+                terminalAsignada = terminalRepository.findByCodigo(terminalCodigoClaim).orElse(null);
+            }
+        }
+
+        if (terminalAsignada == null
+                && sesionIdClaim == null
+                && (terminalCodigoClaim == null || terminalCodigoClaim.isBlank())
+                && sesionMozoRepository != null) {
             Optional<SesionMozo> optSesion = sesionMozoRepository
                     .findFirstByUsuarioIdAndFinIsNullOrderByInicioDesc(u.getId());
             if (optSesion.isPresent()) {
@@ -284,7 +322,47 @@ public class AuthService {
     public void cerrarSesion(String authorizationHeader) {
         if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
             String token = authorizationHeader.substring(7).trim();
+            cerrarSesionMozoDeToken(token);
             jwtUtil.revocarToken(token);
+        }
+    }
+
+    private void cerrarSesionMozoDeToken(String token) {
+        if (sesionMozoRepository == null || token == null || token.isBlank()) {
+            return;
+        }
+        try {
+            io.jsonwebtoken.Claims claims = jwtUtil.extraerClaims(token);
+            if (claims == null) {
+                return;
+            }
+            OffsetDateTime ahora = OffsetDateTime.now(ZONA_LIMA);
+            Integer sesionId = claims.get("sesion_id", Integer.class);
+            if (sesionId != null) {
+                Optional<SesionMozo> opt = sesionMozoRepository.findById(sesionId);
+                if (opt.isPresent() && opt.get().getFin() == null) {
+                    SesionMozo s = opt.get();
+                    s.setFin(ahora);
+                    sesionMozoRepository.save(s);
+                    return;
+                }
+            }
+            String subject = claims.getSubject();
+            if (subject == null) {
+                return;
+            }
+            Integer usuarioId = Integer.valueOf(subject);
+            String terminalCodigo = claims.get("terminal_codigo", String.class);
+            List<SesionMozo> activas = sesionMozoRepository.findByUsuarioIdAndFinIsNull(usuarioId);
+            for (SesionMozo s : activas) {
+                if (terminalCodigo == null
+                        || (s.getTerminal() != null && terminalCodigo.equals(s.getTerminal().getCodigo()))) {
+                    s.setFin(ahora);
+                    sesionMozoRepository.save(s);
+                }
+            }
+        } catch (Exception ignored) {
+            // Si el token no tiene formato JWT válido en un test unitario, continúa con la revocación
         }
     }
 
@@ -335,6 +413,15 @@ public class AuthService {
     public void limpiarBloqueos() {
         intentosFallidosPorUsuario.clear();
         bloqueoHastaPorUsuario.clear();
+        if (usuarioRepository != null) {
+            for (Usuario u : usuarioRepository.findAll()) {
+                if (u.getBloqueadoHasta() != null || u.getIntentosFallidos() > 0) {
+                    u.setBloqueadoHasta(null);
+                    u.setIntentosFallidos(0);
+                    usuarioRepository.save(u);
+                }
+            }
+        }
     }
 
     private void verificarCuentaNoBloqueada(String username) {
@@ -390,6 +477,7 @@ public class AuthService {
 
         Terminal terminalAsignada = null;
         Turno turnoAsignado = obtenerTurnoActual();
+        Integer sesionIdCreada = null;
 
         if (terminalCodigo != null && !terminalCodigo.isBlank()) {
             if (terminalRepository != null) {
@@ -406,11 +494,16 @@ public class AuthService {
                     OffsetDateTime ahora = OffsetDateTime.now(ZONA_LIMA);
                     List<SesionMozo> activas = sesionMozoRepository.findByUsuarioIdAndFinIsNull(u.getId());
                     for (SesionMozo s : activas) {
-                        s.setFin(ahora);
-                        sesionMozoRepository.save(s);
+                        if (s.getTerminal() != null
+                                && term.getId() != null
+                                && term.getId().equals(s.getTerminal().getId())) {
+                            s.setFin(ahora);
+                            sesionMozoRepository.save(s);
+                        }
                     }
                     SesionMozo nueva = new SesionMozo(u, term, turnoAsignado, ahora);
                     sesionMozoRepository.save(nueva);
+                    sesionIdCreada = nueva.getId();
                 }
             }
         } else if (sesionMozoRepository != null) {
@@ -418,9 +511,19 @@ public class AuthService {
                     .findFirstByUsuarioIdAndFinIsNullOrderByInicioDesc(u.getId());
             if (optSesion.isPresent()) {
                 terminalAsignada = optSesion.get().getTerminal();
+                sesionIdCreada = optSesion.get().getId();
                 if (optSesion.get().getTurno() != null) {
                     turnoAsignado = optSesion.get().getTurno();
                 }
+            }
+        }
+
+        if (sesionIdCreada != null) {
+            String codigoTerminalToken = terminalAsignada != null ? terminalAsignada.getCodigo() : null;
+            String tokenConSesion = jwtUtil.generarTokenConSesion(
+                    u.getId(), u.getUsername(), rolNombre, sesionIdCreada, codigoTerminalToken);
+            if (tokenConSesion != null) {
+                token = tokenConSesion;
             }
         }
 
