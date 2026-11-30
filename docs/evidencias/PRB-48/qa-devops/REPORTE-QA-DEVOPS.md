@@ -1,8 +1,9 @@
 # Reporte QA & DevOps — Q03, Q05, Q07 y Q08 (2026-11-30)
 
 - **Responsable:** Julio Alexander Pérez Muñoz (QA & DevOps Lead)
-- **Rama de trabajo:** `feature/PRB-72-46-qa-devops-evidencias` (base `develop` @ `01d18a2`)
+- **Rama de trabajo:** `docs/PRB-72-46-ajustes-seguimiento` (evidencias ejecutadas en PR #17 / `feature/PRB-72-46-qa-devops-evidencias`)
 - **Entorno ejecutado:** Windows + PowerShell 7 + PostgreSQL `17.12` (`localhost:5432`) + Backend Java `0.2.0` (`localhost:8080`) + Django `5.2.18` (worker `despachar_impresion` en modo `DUMMY`)
+- **Decisión técnica (Versión y PostgreSQL):** Aunque el handoff inicial mencionaba `v0.1.0` y PostgreSQL 16, el equipo definió **`v2.0.0-prod`** como versión oficial de Go-Live y validó la compatibilidad y las evidencias sobre **PostgreSQL 17.12** (instalado en el entorno Windows de producción/QA).
 
 ---
 
@@ -12,7 +13,7 @@
 |---|---|---|---|
 | **Q03** | Release / Rollback (`restore-casablanca.ps1` + `rollback-release.ps1` + healthcheck + `psql`) | **PARCIALMENTE VERIFICADO** (Backend + PostgreSQL OK; APK tablet `NO VERIFICADO`) | `docs/evidencias/PRB-72/00b-backup-pre-rollback.txt`, `01-rollback.txt`, `02-restore.txt`, `03-health.txt`, `04-apk-rollback.txt`, `05-db-check.txt`, `CIERRE.md` |
 | **Q04** | UAT matriz `PRB-46` (repetir tras merge de **D1** y **H5**) | **PENDIENTE / NO VERIFICADO** (bloqueado hasta que **D1** y **H5** estén mergeados en `develop`) | Referencia: `PRB-46/e2e-postgres-20261130/CIERRE.md` |
-| **Q05** | Carga con Locust (`20` usuarios, rampa `5/s`, `30s`) contra `/api/v1/mesas` y `/api/v1/pedidos` | **CUMPLE** (`648` reqs, `0` fallos, `p95` global `57 ms < 300 ms`, `0` duplicados en PostgreSQL) | `docs/evidencias/PRB-48/qa-devops/q05-01-locust-run.txt`, `q05-02-locust_stats.csv`, `q05-02-locust_failures.csv`, `q05-02-locust_stats_history.csv`, `q05-04-db-idempotencia.txt` |
+| **Q05** | Carga con Locust (`20` usuarios, rampa `5/s`, `30s`) contra `/api/v1/mesas` y `/api/v1/pedidos` | **CUMPLE** (cierre consola `q05-01`: `648` reqs, `0` fallos, `p95 = 57 ms < 300 ms`; `0` duplicados en PostgreSQL) | `docs/evidencias/PRB-48/qa-devops/q05-01-locust-run.txt` (cierre final), `q05-02-locust_stats.csv` (snapshot intermedio), `q05-02-locust_failures.csv`, `q05-02-locust_stats_history.csv`, `q05-04-db-idempotencia.txt` |
 | **Q07** | Backup PostgreSQL, healthcheck worker Django (`--healthcheck`) y rotación de logs | **CUMPLE** | `docs/evidencias/PRB-48/qa-devops/q07-01-backup-postgres.txt`, `q07-02-worker-loop-y-rotacion.txt`, `q07-03-worker-healthcheck.txt` |
 | **Q08** | Publicación de métricas y enlace de evidencias | **CUMPLE** | Este documento (`REPORTE-QA-DEVOPS.md`) y `docs/evidencias/PRB-72/CIERRE.md` |
 
@@ -20,7 +21,7 @@
 
 ## 2. Q03 — Release y Simulacro de Rollback (`PRB-72`)
 
-- **Dump base (`00b-backup-pre-rollback.txt`):** `C:\CasaBlanca\backups\db\casablanca_20261130_152255.dump` (`59049` bytes, SHA-256 `FE88495AE0B1FAF79ECE69C1DF9585DCD033F437680F12A05B0DC00FA8CABB84`, `EXIT=0`).
+- **Dump base (15:22:55):** `C:\CasaBlanca\backups\db\casablanca_20261130_152255.dump` (`59049` bytes, `SHA-256: FE88495AE0B1FAF79ECE69C1DF9585DCD033F437680F12A05B0DC00FA8CABB84`), datos registrados en `docs/evidencias/PRB-48/qa-devops/q07-01-backup-postgres.txt` (mientras que `docs/evidencias/PRB-72/00b-backup-pre-rollback.txt` contiene el código de salida `EXIT=0`).
 - **Restore aislado (`02-restore.txt` y `05-db-check.txt`):** ejecutado `scripts/backup/restore-casablanca.ps1` hacia `casablanca_rollback_test` (`mesa=13`, `usuario=5`, `producto=5`, `terminal=2`, `turno=2`, `pedido=0`, `pago=0`, `EXIT=0`).
 - **Rollback completo (`01-rollback.txt` y `03-health.txt`):** ejecutado `scripts/deploy/rollback-release.ps1` restaurando `.jar` previo (`C:\CasaBlanca\releases\restaurante-backend-v2.0.0-prev.jar`) y BD `casablanca` (`EXIT=0`). Al no existir servicio Windows registrado en este entorno sin elevación, el `.jar` restaurado se arrancó directamente y se verificó `GET /api/v1/health` (`HTTP 200`, `{"status":"UP","db":"UP","version":"0.2.0"}`) y `GET /api/v1/version` (`EXIT=0`).
 - **APK en tablet (`04-apk-rollback.txt`):** **NO VERIFICADO** (`adb devices -l` sin dispositivo físico conectado por USB).
@@ -42,7 +43,7 @@
 
 ## 4. Q05 — Pruebas de Carga con Locust (`20` usuarios, `30s`)
 
-Ejecutado con `scripts/loadtest/locustfile_produccion_lan.py` (actualizado al contrato vigente `usuario`/`clave`/`terminal_codigo` y `CrearPedidoRequest`) contra `http://localhost:8080` + PostgreSQL `17.12` (`q05-01-locust-run.txt`, `q05-02-locust_stats.csv`):
+Ejecutado con `scripts/loadtest/locustfile_produccion_lan.py` (actualizado al contrato vigente `usuario`/`clave`/`terminal_codigo` y `CrearPedidoRequest`) contra `http://localhost:8080` + PostgreSQL `17.12`. Los valores finales de la tabla (`648` reqs, `202/138/97/97`, `p95 = 57 ms`) provienen del resumen de cierre en consola (`q05-01-locust-run.txt`); el archivo `q05-02-locust_stats.csv` (`644` reqs, `201/137/96/96`, `p95 = 56 ms`) corresponde a un snapshot/corte intermedio generado instantes antes del cierre final:
 
 | Endpoint | Reqs | Fallos | Mediana (ms) | p95 (ms) | p99 (ms) | SLA `< 300 ms` (p95) |
 |---|---:|---:|---:|---:|---:|---|
