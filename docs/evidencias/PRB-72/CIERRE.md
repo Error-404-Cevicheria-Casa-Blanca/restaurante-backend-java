@@ -1,37 +1,42 @@
-# Evidencia de Cierre — PRB-72: [P-26] Release de producción con APK firmado y rollback
+# Evidencia de Cierre — PRB-72: [P-26] Release Cloud con APK firmado y rollback
 
 - **Issue Jira:** `PRB-72`
 - **Responsable:** Julio Alexander Pérez Muñoz
-- **Rama:** `docs/PRB-72-46-ajustes-seguimiento` (seguimiento sobre `develop` tras PR #17)
-- **Estado:** PARCIALMENTE VERIFICADO (Rollback de backend y PostgreSQL 17.12 verificado `[x]`; rollback de APK en tablet física pendiente `[ ]` / `NO VERIFICADO`)
+- **Rama:** `docs/PRB-70-71-72-cierre-cloud` (actualización cloud sobre `develop` tras PR #20)
+- **Estado:** PARCIALMENTE VERIFICADO (Backend `124` tests y rollback local PostgreSQL 17.12 verificados `[x]`; restore en VPS cloud, Locust cloud y downgrade APK `vc3 → vc2` pendientes `[ ]` / `NO VERIFICADO`)
 
-> **Decisión técnica de alineación (Versión y PostgreSQL):** Aunque el handoff inicial de `PRB-46` mencionaba `v0.1.0` y documentación previa referenciaba PostgreSQL 16, el equipo definió **`v2.0.0-prod`** como versión oficial de Go-Live y validó la compatibilidad y todas las evidencias crudas sobre **PostgreSQL 17.12** instalado en el entorno Windows de producción/QA.
+> **Decisión técnica de alineación (Versión, `/version` y PostgreSQL):**
+> - El tag `v2.0.0-prod` se mantiene intacto en los 3 repositorios; el release de exposición cloud adopta `v2.1.0-cloud` (borrador en `docs/produccion/RELEASE-NOTES-v2.1.0-cloud.md`) sobre **PostgreSQL 17.12 / `postgres:17`**.
+> - El valor `"version": "0.2.0"` devuelto por `GET /api/v1/version` y `GET /api/v1/health` corresponde a la versión interna del artefacto en `HealthController.java`, independiente del tag Git de release.
+> - La suite Java actual tras PR #20 cuenta con **`124` pruebas** (`docs/evidencias/PRB-72/01-backend-verify-cloud.txt`, `Failures: 0, Errors: 0, Skipped: 0`, Checkstyle `0`, SpotBugs `0`, `EXIT=0`).
+> - La carga **Locust LAN Q05** (servidor local, NO cloud) registró **`p95 = 57 ms`** (`q05-01-locust-run.txt`, `648` reqs, `0` fallos, `30 s`, `20` usuarios, `0` duplicados).
 
 ---
 
-## 1. Resumen de Entregables Técnicos
+## 1. Artefactos Cloud (`v2.1.0-cloud`)
 
-1. **Documento de Release, Checklist de Go-Live y Acta de War Room (`docs/produccion/RELEASE-GO-LIVE-Y-WAR-ROOM.md`):**
-   - Especificación de artefactos reproducibles (`v2.0.0-prod`: `.jar`, `.apk`, `.dump`).
-   - Procedimiento de rollback parametrizado (`scripts/deploy/rollback-release.ps1` hacia base de datos `casablanca` y reinstalación de APK previo vía ADB).
-2. **Configuración de Red Segura y Build Android (`restaurante-app-kotlin`):**
-   - `network_security_config.xml` configurado para restringir cleartext traffic exclusivamente hacia `192.168.1.10`.
-   - `build.gradle.kts` actualizado con `versionCode = 2`, `versionName = "2.0.0"` y `baseUrlRelease = "http://192.168.1.10:8080/"`.
-   - Certificado de firma de producción (fuera de Git): `CN=Cevicheria La Casa Blanca, OU=Equipo Error 404, O=La Casa Blanca, L=Cajamarca, ST=Cajamarca, C=PE` (RSA 2048 bits), huella SHA-256: `26f29213c2662103c04a324e50c7cbfba37d692077473f1ce04bde589f37a4ff`.
+1. **Documento de Release, Runbook de Rollback y Release Notes:**
+   - `docs/produccion/RELEASE-GO-LIVE-Y-WAR-ROOM.md`
+   - `docs/produccion/RELEASE-NOTES-v2.1.0-cloud.md`
+2. **APKs Android Release Cloud (`restaurante-app-kotlin`, `versionCode=3`, `versionName=2.1.0`):**
+   - Configuración común: `BASE_URL = "https://casablanca-expo.duckdns.org/"`, `USE_FAKE_DATA = false`, `minSdk = 26`, `targetSdk = 37`, sin cleartext, firmados con keystore de prueba `prb95-e2e.jks` (`CN=PRB-95 E2E`, fuera de Git).
+   - **`TERM-01`:** `app-release-TERM01.apk` — SHA-256: `D09ADD54B63F683163625AFBAB41E7DA680235DDD21E1F5861F162C4339E88DB`
+   - **`TERM-02`:** `app-release-TERM02.apk` — SHA-256: `9CB64D6E0A8F15DD2AA724054FB74C935C226A28ACBD829ECC9EACF7CE5D5A91`
 
-## 2. Evidencias de Compilación y Verificación de APK (Verificadas)
-- [x] `docs/evidencias/PRB-72/00-backend-verify.txt`: `mvn clean verify` (`117/117` pruebas pasando, Checkstyle `0` violaciones, SpotBugs `0` bugs).
-- [x] `docs/evidencias/PRB-72/05-buildconfig-release.txt`: `BuildConfig.java` de release (`VERSION_CODE = 2`, `VERSION_NAME = "2.0.0"`, `BASE_URL = "http://192.168.1.10:8080/"`, `USE_FAKE_DATA = false`, `BYPASS_TUNNEL = false`).
-- [x] `docs/evidencias/PRB-72/06-apksigner.txt`: Verificación de firma v2 con certificado de producción (`apksigner verify --verbose --print-certs`).
-- [x] `docs/evidencias/PRB-72/07-aapt-badging.txt`: Metadatos del APK (`versionCode='2'`, `versionName='2.0.0'`).
-- [x] `docs/evidencias/PRB-72/08-manifest-release.txt`: Manifiesto compilado con `android:networkSecurityConfig` y sin `usesCleartextTraffic="true"`.
-- [x] `docs/evidencias/PRB-72/09-network-security-config.txt`: XML compilado (`res/8G.xml` / `xml/network_security_config`) con `base-config cleartextTrafficPermitted="false"` y `domain-config` exclusivo para `192.168.1.10`.
+---
 
-## 3. Salidas Crudas de Rollback (Entorno Windows / PostgreSQL 17.12)
-- [x] **Rollback de backend y base de datos:** completado y verificado con salidas crudas:
+## 2. Evidencias de Verificación de Backend (Verificadas)
+- [x] `docs/evidencias/PRB-72/01-backend-verify-cloud.txt`: `mvn clean verify` tras PR #20 (**`124/124` pruebas pasando**, `Failures: 0, Errors: 0, Skipped: 0`, SpotBugs `0` bugs, `BUILD SUCCESS`, `EXIT=0`).
+- [x] `docs/evidencias/PRB-72/00-backend-verify.txt`: corrida histórica previa (`117/117` pruebas pasando, conservada intacta).
+
+---
+
+## 3. Salidas Crudas de Rollback (PostgreSQL 17.12 / Cloud / APK)
+- [x] **Rollback de backend y base de datos en Windows / PostgreSQL 17.12:** completado y verificado con salidas crudas:
   - `docs/evidencias/PRB-72/00b-backup-pre-rollback.txt`: registra el código de salida `EXIT=0` del backup pre-rollback de las `15:22:55`; el detalle completo (`59049` bytes y `SHA-256: FE88495AE0B1FAF79ECE69C1DF9585DCD033F437680F12A05B0DC00FA8CABB84`) está registrado en `docs/evidencias/PRB-48/qa-devops/q07-01-backup-postgres.txt`.
-  - `docs/evidencias/PRB-72/01-rollback.txt`: ejecución de `rollback-release.ps1` restaurando `.jar` previo y BD `casablanca` (`EXIT=0`; sin servicio Windows registrado en este entorno, el `.jar` restaurado se arrancó manualmente a continuación).
+  - `docs/evidencias/PRB-72/01-rollback.txt`: ejecución de `rollback-release.ps1` restaurando `.jar` previo y BD `casablanca` (`EXIT=0`).
   - `docs/evidencias/PRB-72/02-restore.txt`: ejecución de `restore-casablanca.ps1` sobre `casablanca_rollback_test` (`mesa=13`, `usuario=5`, `producto=5`, `pedido=0`, `pago=0`, `EXIT=0`).
   - `docs/evidencias/PRB-72/03-health.txt`: verificación de `GET /api/v1/health` (`{"status":"UP","db":"UP","version":"0.2.0"}`, HTTP `200`) y `GET /api/v1/version` (`EXIT=0`).
   - `docs/evidencias/PRB-72/05-db-check.txt`: verificación `psql` de 7 tablas en `casablanca_rollback_test` (`mesa=13`, `usuario=5`, `producto=5`, `terminal=2`, `turno=2`, `pedido=0`, `pago=0`, `EXIT=0`).
-- [ ] **Rollback de APK en tablet física (`docs/evidencias/PRB-72/04-apk-rollback.txt`):** **NO VERIFICADO** (`adb devices -l` sin dispositivo/tablet física conectada por USB para `adb install -r -d`).
+- [ ] **Restore en VPS cloud (`casablanca_restore_test`) y health antes/después (`https://casablanca-expo.duckdns.org/health`):** pendiente de adjuntar evidencia del VPS.
+- [ ] **Downgrade de APK `vc3 → vc2` (`docs/evidencias/PRB-72/04-apk-rollback.txt`):** **`NO VERIFICADO`** (condicionado a disponer de un `vc2` firmado con `prb95-e2e.jks`; el `vc2` previo estaba firmado con otro certificado `CN=Cevicheria La Casa Blanca` y produce `INSTALL_FAILED_UPDATE_INCOMPATIBLE`).

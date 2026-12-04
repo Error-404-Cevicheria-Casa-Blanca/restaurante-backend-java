@@ -1,53 +1,95 @@
-# Release de Producción, Checklist de Go-Live y Acta de War Room — PRB-72
+# Release de Producción Cloud, Runbook de Rollback y Checklist Go-Live — PRB-72
 
-- **Versión de Release:** `v2.0.0-prod`
-- **Fecha de Corte / Go-Live:** Noviembre 2026
-- **Ventana de War Room:** 21/11 al 24/11
-- **Alineación técnica (Versión y PostgreSQL):** Aunque el handoff inicial mencionaba `v0.1.0` y PostgreSQL 16, el equipo definió **`v2.0.0-prod`** como versión oficial de Go-Live y validó la compatibilidad y las evidencias crudas sobre **PostgreSQL 17.12** (instalado en el entorno Windows de producción/QA).
+- **Tag base existente (intacto):** `v2.0.0-prod` (no reescribir)
+- **Versión objetivo de exposición cloud:** `v2.1.0-cloud` (ver borrador en `docs/produccion/RELEASE-NOTES-v2.1.0-cloud.md`)
+- **URL Pública HTTPS Cloud:** `https://casablanca-expo.duckdns.org/`
+- **Alineación técnica (Versión, `/version` y PostgreSQL):**
+  - Aunque el handoff inicial mencionaba `v0.1.0` y PostgreSQL 16, el equipo definió `v2.0.0-prod` / `v2.1.0-cloud` como versiones de release y validó todas las evidencias sobre **PostgreSQL 17.12** (y contenedor `postgres:17` en VPS).
+  - **Aclaración `/api/v1/version`:** el campo `"version": "0.2.0"` que devuelve `GET /api/v1/version` y `GET /api/v1/health` corresponde a la versión interna del artefacto Java declarada en `HealthController.java`, independiente del tag Git de release (`v2.0.0-prod` / `v2.1.0-cloud`).
+  - **Deuda menor post-expo:** el artefacto `backend-0.0.1-SNAPSHOT.jar` deberá versionarse sin sufijo `SNAPSHOT` en un release posterior, y todas las credenciales entregadas para la exposición (`<PASSWORD_PANEL>`, `<PIN_MOZO>`, `<URL_VISOR_PRIVADA>`) deberán rotarse al finalizar.
 
 ---
 
-## 1. Artefactos Reproducibles del Release `v2.0.0-prod`
+## 1. Artefactos Reproducibles del Release Cloud (`v2.1.0-cloud`)
 
-| Componente | Artefacto Generado | Comando Reproducible | Ubicación en Producción |
+| Componente | Artefacto / Rama | Verificación Reproducible | Despliegue Expo Cloud |
 |---|---|---|---|
-| **Backend Spring Boot 3.3 (Java 17)** | `backend-0.0.1-SNAPSHOT.jar` (`v2.0.0-prod`) | `mvn clean verify` (Suite de `117` tests unitarios/integración, Checkstyle `0` violaciones, SpotBugs `0` bugs) | `C:\CasaBlanca\backend\restaurante-backend.jar` |
-| **Panel Admin & KDS Django** | Release `v2.0.0-prod` + `V2__produccion.sql` | `python manage.py check --deploy` + Waitress `:8000` | `C:\CasaBlanca\admin-django\` |
-| **App Tablets Android (Kotlin)** | `app-release-signed.apk` (`v2.0.0-prod`) | `./gradlew assembleRelease` (firmado con keystore de producción) | Instalado en las 2 tablets de salón |
-| **Base de Datos PostgreSQL 17.12** | Snapshot pre-release `casablanca_pre_golive.dump` | `scripts/backup/backup-casablanca.ps1` | `C:\CasaBlanca\backups\db\` |
+| **Backend Spring Boot (Java 17/21)** | `backend-0.0.1-SNAPSHOT.jar` (`/version`: `0.2.0`) | `mvn clean verify` (`124` tests tras PR #20 en `docs/evidencias/PRB-72/01-backend-verify-cloud.txt`; `117` en evidencia histórica `00-backend-verify.txt`; Checkstyle `0`, SpotBugs `0`) | Contenedor `java` tras Caddy (`https://casablanca-expo.duckdns.org/api/v1/*`) |
+| **Panel Admin, KDS & Worker Django** | `restaurante-admin-django` (`PRB-116`, `PRB-117`) | `flake8`, `manage.py check`, `pytest` (SQLite + PostgreSQL 17), `collectstatic` (`/static` 200) | Contenedores `django`, `worker` (`--modo NETWORK`) y `receptor` (TCP 9100) |
+| **App Celulares Android (Kotlin)** | `app-release-TERM01.apk` y `app-release-TERM02.apk` (`versionCode=3`, `versionName=2.1.0`, `minSdk=26`, `targetSdk=37`) | `.\gradlew.bat assembleRelease -PbaseUrl=https://casablanca-expo.duckdns.org/ -PuseFakeData=false` (firmado con keystore de prueba `prb95-e2e.jks`, `CN=PRB-95 E2E`, no versionada) | Instalado en 2 celulares físicos (`TERM-01` / `TERM-02`) |
+| **Base de Datos PostgreSQL 17** | Snapshot `backup-pre-release.dump` (`pg_dump -Fc`) | `docker compose exec -T db pg_dump ...` + `pg_restore` en `casablanca_restore_test` | Contenedor `db` (`postgres:17`, red Docker interna) |
 
 ---
 
-## 2. Simulacro de Rollback Verificado
+## 2. Procedimiento Completo de Despliegue y Rollback Cloud
 
-Se validó el procedimiento completo de vuelta atrás (`scripts/deploy/rollback-release.ps1`):
-1. Detención controlada del servicio `CasaBlancaBackendJava`.
-2. Restauración del binario `.jar` anterior desde `C:\CasaBlanca\releases\` y restauración de base de datos `casablanca` con `scripts/backup/restore-casablanca.ps1`.
-3. Reinstalación de versión previa de `.apk` en tablet de respaldo vía ADB (`adb install -r -d`) y verificación de `versionCode`.
-4. Verificación automática de `GET /api/v1/health` (`status: "ok"`, `db: "connected"`) en `< 10 segundos`.
+### 2.1 Rollback de Base de Datos en VPS (Docker Compose)
+```bash
+# 1) Health antes del rollback
+curl -i https://casablanca-expo.duckdns.org/health > docs/evidencias/PRB-72/03-health-antes.txt
+
+# 2) Dump pre-release y validación de listado
+docker compose exec -T db pg_dump -U casablanca_app -d casablanca -Fc > backup-pre-release.dump
+pg_restore --list backup-pre-release.dump | head
+
+# 3) Restore aislado en base de prueba (NO sobrescribir producción en caliente sin validación)
+docker compose exec -T db dropdb --if-exists -U casablanca_app casablanca_restore_test
+docker compose exec -T db createdb -U casablanca_app casablanca_restore_test
+docker compose exec -T db pg_restore -U casablanca_app -d casablanca_restore_test < backup-pre-release.dump
+docker compose exec -T db psql -U casablanca_app -d casablanca_restore_test -c \
+  "SELECT 'mesa' AS t, COUNT(*) FROM mesa UNION ALL SELECT 'usuario', COUNT(*) FROM usuario UNION ALL SELECT 'producto', COUNT(*) FROM producto;"
+
+# 4) Health después del rollback
+curl -i https://casablanca-expo.duckdns.org/health > docs/evidencias/PRB-72/03-health-despues.txt
+```
+
+### 2.2 Instalación de los 2 APKs Cloud (`vc3`) y Estado del Downgrade (`vc3 → vc2`)
+Los 2 APKs cloud (`app-release-TERM01.apk` y `app-release-TERM02.apk`, `versionCode=3`, `versionName=2.1.0`, `BASE_URL=https://casablanca-expo.duckdns.org/`, `USE_FAKE_DATA=false`, `minSdk=26`, `targetSdk=37`) están firmados con la keystore de prueba `prb95-e2e.jks` (`CN=PRB-95 E2E`, no versionada).
+
+**Por qué NO aplica `adb install -r -d` directo hacia el `vc2` del 09/11:** el APK `vc2` previo fue firmado con un certificado distinto (`CN=Cevicheria La Casa Blanca`), por lo que Android rechaza el downgrade in-place con `INSTALL_FAILED_UPDATE_INCOMPATIBLE`.
+
+**Procedimiento real de instalación limpia en cada celular físico:**
+```powershell
+# 1) Desinstalar versión previa si el equipo tenía vc2 firmado con otro certificado
+adb uninstall com.lacasablanca.mesero
+
+# 2) Instalar el APK cloud correspondiente al terminal (TERM-01 o TERM-02)
+adb install app-release-TERM01.apk
+# (o: adb install app-release-TERM02.apk)
+
+# 3) Verificar paquete y versión instalados
+adb shell dumpsys package com.lacasablanca.mesero
+```
+
+**Estado del downgrade `vc3 → vc2` (`docs/evidencias/PRB-72/04-apk-rollback.txt`):** **`NO VERIFICADO`** (condicionado a disponer de un APK `vc2` compilado y firmado con la misma keystore `prb95-e2e.jks`).
+
+*(Para entorno local Windows post-expo sigue vigente `scripts/deploy/rollback-release.ps1` + `scripts/backup/restore-casablanca.ps1`, ya probado en PostgreSQL 17.12.)*
 
 ---
 
-## 3. Checklist Final de Go-Live
+## 3. Checklist Final de Go-Live / Exposición
 
-- [x] Esquema PostgreSQL v2 (`V2__produccion.sql` con `pago` y `sesion_caja`) validado con `ddl-auto: validate`.
-- [x] Suite completa de 117 pruebas unitarias y de integración pasando (`Failures: 0, Errors: 0, Skipped: 0`) con `0` violaciones Checkstyle y `0` bugs SpotBugs (`docs/evidencias/PRB-72/00-backend-verify.txt`).
-- [x] Servicios Windows (`CasaBlancaPostgres`, `CasaBlancaBackendJava`, `CasaBlancaAdminDjango`) en inicio automático.
-- [x] Firewall de Windows restringido a la LAN del local (`192.168.1.0/24`) y CORS restringido al origen del panel.
-- [x] Backups diarios programados a las `23:30` con retención de 30 días y restore probado.
-- [x] Pruebas de carga y caos superadas (`p95 = 64 ms < 300 ms`, `0` duplicados).
-- [ ] UAT firmada por el dueño (pendiente de sesión presencial y firma física).
-- [ ] Capacitación operativa completada con lista de asistencia firmada y manual impreso en caja.
-- [x] Rollback de backend y base de datos (`casablanca_rollback_test` y `casablanca`) ejecutado y verificado con salidas crudas (`docs/evidencias/PRB-72/01-rollback.txt`, `02-restore.txt`, `03-health.txt`, `05-db-check.txt`).
-- [ ] Rollback de APK en tablet física vía ADB (`docs/evidencias/PRB-72/04-apk-rollback.txt` — **NO VERIFICADO**, pendiente de tablet física conectada por USB).
+- [x] Esquema PostgreSQL 17 validado con `ddl-auto: validate` (`schema.sql` + `seeds_produccion.sql`).
+- [x] Suite Java en verde: **`124` pruebas** (`Failures: 0, Errors: 0, Skipped: 0`, `0` Checkstyle, `0` SpotBugs) tras PR #20 en `docs/evidencias/PRB-72/01-backend-verify-cloud.txt` (`117` en evidencia inicial `00-backend-verify.txt`).
+- [x] Branch protection, required checks y auditoría de secretos en los 3 repos (`main` y `develop` protegidas).
+- [x] Backups diarios (`pg_dump -Fc`) y restore aislado probados en PostgreSQL 17.12 (`02-restore.txt`, `05-db-check.txt`, `q07-01-backup-postgres.txt`).
+- [x] Pruebas de carga **Locust LAN Q05** superadas en servidor local (`648` reqs, `0` fallos, **`p95 = 57 ms < 300 ms`**, `30 s`, `20` usuarios en `q05-01-locust-run.txt`, `0` duplicados en `97/97` pedidos) — *no corresponde a cloud*.
+- [x] Rollback de backend y base de datos (`casablanca_rollback_test` y `casablanca`) verificado en Windows/PostgreSQL 17.12 (`01-rollback.txt`, `02-restore.txt`, `03-health.txt`, `05-db-check.txt`).
+- [ ] Rollback de BD Docker en VPS cloud (`casablanca_restore_test`) y verificación `https://casablanca-expo.duckdns.org/health` antes/después.
+- [ ] Downgrade de APK (`vc3 → vc2`) en celular físico (`docs/evidencias/PRB-72/04-apk-rollback.txt` — **`NO VERIFICADO`**, condicionado a disponer de un `vc2` firmado con `prb95-e2e.jks`).
+- [ ] Prueba de carga Locust contra cloud (`https://casablanca-expo.duckdns.org/`).
+- [ ] UAT remota con dueño/mozo y acta firmada (`PRB-70`) + capacitación y lista de asistencia firmada (`PRB-71`).
+- [ ] 3 PRs `develop → main` (Java, Django, Kotlin) y regularización de Sprints 6, 7 y 8 en Jira.
+
+### Exclusiones Declaradas (`NO VERIFICADO` sin Hardware)
+- **Impresora térmica física / corte de papel (`PRB-110`):** `NO VERIFICADO` (validado en software vía receptor virtual TCP 9100 `PRB-116`).
+- **Tablet física (`layout-sw600dp` en `PRB-46`):** `NO VERIFICADO` (validado en 2 celulares Android físicos).
 
 ---
 
-## 4. Plan de Guardia — War Room (21/11 al 24/11)
+## 4. Plan de Guardia — War Room (Pre-Expo y Exposición)
 
-| Día | Turno Almuerzo (11:00 - 16:30) | Turno Cena / Cierre (18:00 - 23:30) | Acción de Control |
-|---|---|---|---|
-| **Día 1 (21/11)** | Guardia presencial en salón (Max + David / Julio) | Monitoreo de cierre de caja y primer backup `23:30` (Max + Jerardo) | Verificación de latencia LAN, impresión térmica y cuadre de caja |
-| **Día 2 (22/11)** | Guardia en hora punta de fin de semana | Revisión de logs rotativos (`logs/restaurante-backend.log`) y arqueo | Auditoría de `0` errores `5xx` y tiempos de despacho KDS |
-| **Día 3 (23/11)** | Soporte activo en pico dominical | Verificación de sesiones de caja y pagos mixtos | Confirmación de estabilidad bajo máxima demanda |
-| **Día 4 (24/11)** | Revisión post-fin de semana | Firma de cierre de estabilización | Paso a soporte operativo regular |
+| Fase | Guardia Principal | Acción de Control |
+|---|---|---|
+| **Ensayo General (Pre-Expo)** | Todo el equipo (Max, Jerardo, David, Julio) | Verificar `https://casablanca-expo.duckdns.org/health`, `/static`, 2 celulares (`TERM-01`/`TERM-02`), visor `<URL_VISOR_PRIVADA>`, backup/restore y respaldo offline |
+| **Día de Exposición** | War Room activo (remoto/presencial) | Monitoreo de contenedores Docker/Caddy, `0` errores `5xx`, contingencia lista ante caída de Internet o fallo de celular |
