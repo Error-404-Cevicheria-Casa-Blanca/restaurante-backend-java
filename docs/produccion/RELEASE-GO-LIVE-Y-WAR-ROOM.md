@@ -78,12 +78,13 @@ adb shell dumpsys package com.lacasablanca.mesero
 - [ ] Rollback de BD Docker en VPS cloud (`casablanca_restore_test`) y verificación `https://casablanca-expo.duckdns.org/health` antes/después.
 - [ ] Downgrade de APK (`vc3 → vc2`) en celular físico (`docs/evidencias/PRB-72/04-apk-rollback.txt` — **`NO VERIFICADO`**, condicionado a disponer de un `vc2` firmado con `prb95-e2e.jks`).
 - [ ] Prueba de carga Locust contra cloud (`https://casablanca-expo.duckdns.org/`).
-- [ ] UAT remota con dueño/mozo y acta firmada (`PRB-70`) + capacitación y lista de asistencia firmada (`PRB-71`).
-- [ ] 3 PRs `develop → main` (Java, Django, Kotlin) y regularización de Sprints 6, 7 y 8 en Jira.
+- [ ] UAT remota (`PRB-70`) y capacitación operativa (`PRB-71`): **`PENDIENTE DE EJECUCIÓN / NO VERIFICADO`** (sin sesión ejecutada, sin asistentes registrados ni firma del dueño; ambos issues permanecen en `TEST` en Jira).
+- [ ] Merge de los 3 PRs `develop → main` (Java `#22`, Django `#21`, Kotlin `#51` — abiertos y pendientes de aprobación/merge). *(Sprints 6, 7 y 8 regularizados en Jira; `PRB-114` y `PRB-118` ya cerrados en `Listo` por Max.)*
 
-### Exclusiones Declaradas (`NO VERIFICADO` sin Hardware)
+### Exclusiones y Pendientes Declarados (`NO VERIFICADO`)
 - **Impresora térmica física / corte de papel (`PRB-110`):** `NO VERIFICADO` (validado en software vía receptor virtual TCP 9100 `PRB-116`).
 - **Tablet física (`layout-sw600dp` en `PRB-46`):** `NO VERIFICADO` (validado en 2 celulares Android físicos).
+- **UAT remota (`PRB-70`) y Capacitación operativa (`PRB-71`):** `PENDIENTE DE EJECUCIÓN / NO VERIFICADO` (sin sesión ejecutada ni firma del dueño).
 
 ---
 

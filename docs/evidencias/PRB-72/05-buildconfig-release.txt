@@ -1,18 +1,35 @@
-/**
- * Automatically generated file. DO NOT MODIFY
- */
-package com.lacasablanca.mesero;
+=== Inspeccion real BuildConfig / classes*.dex y SHA-256 (vc3 / 2.1.0) ===
 
-public final class BuildConfig {
-  public static final boolean DEBUG = false;
-  public static final String APPLICATION_ID = "com.lacasablanca.mesero";
-  public static final String BUILD_TYPE = "release";
-  public static final int VERSION_CODE = 2;
-  public static final String VERSION_NAME = "2.0.0";
-  // Field from build type: release
-  public static final String BASE_URL = "http://192.168.1.10:8080/";
-  // Field from build type: release
-  public static final boolean BYPASS_TUNNEL = false;
-  // Field from build type: release
-  public static final boolean USE_FAKE_DATA = false;
-}
+--- APK: app-release-TERM01.apk ---
+SHA-256: D09ADD54B63F683163625AFBAB41E7DA680235DDD21E1F5861F162C4339E88DB
+package: name='com.lacasablanca.mesero' versionCode='3' versionName='2.1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+minSdkVersion:'26'
+targetSdkVersion:'37'
+classes.dex (8737552 bytes): https://casablanca-expo.duckdns.org/=0 | TERM-01=0 | TERM-02=0 | 2.1.0=0 | com.lacasablanca.mesero=4 | 192.168.1.10=0
+classes2.dex (8012264 bytes): https://casablanca-expo.duckdns.org/=1 | TERM-01=1 | TERM-02=0 | 2.1.0=1 | com.lacasablanca.mesero=130 | 192.168.1.10=0
+dexdump -d classes2.dex (referencias a BASE_URL / TERMINAL_CODIGO / BuildConfig):
+  1db37c: 1a03 b394                              |000c: const-string v3, "https://casablanca-expo.duckdns.org/" // string@94b3
+  1e9de8: 1a09 b394                              |0004: const-string v9, "https://casablanca-expo.duckdns.org/" // string@94b3
+  1e9df6: 1a0a 665b                              |000b: const-string v10, "TERM-01" // string@5b66
+  1ea63c: 1a00 665b                              |0026: const-string v0, "TERM-01" // string@5b66
+  1ef128: 1a00 665b                              |0000: const-string v0, "TERM-01" // string@5b66
+  20e1b8: 1a00 b394                              |0000: const-string v0, "https://casablanca-expo.duckdns.org/" // string@94b3
+  21b09c: 1a03 261e                              |0034: const-string v3, "2.1.0" // string@1e26
+
+--- APK: app-release-TERM02.apk ---
+SHA-256: 9CB64D6E0A8F15DD2AA724054FB74C935C226A28ACBD829ECC9EACF7CE5D5A91
+package: name='com.lacasablanca.mesero' versionCode='3' versionName='2.1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+minSdkVersion:'26'
+targetSdkVersion:'37'
+classes.dex (8737552 bytes): https://casablanca-expo.duckdns.org/=0 | TERM-01=0 | TERM-02=0 | 2.1.0=0 | com.lacasablanca.mesero=4 | 192.168.1.10=0
+classes2.dex (8012276 bytes): https://casablanca-expo.duckdns.org/=1 | TERM-01=1 | TERM-02=1 | 2.1.0=1 | com.lacasablanca.mesero=130 | 192.168.1.10=0
+dexdump -d classes2.dex (referencias a BASE_URL / TERMINAL_CODIGO / BuildConfig):
+  1db380: 1a03 b494                              |000c: const-string v3, "https://casablanca-expo.duckdns.org/" // string@94b4
+  1e9dec: 1a09 b494                              |0004: const-string v9, "https://casablanca-expo.duckdns.org/" // string@94b4
+  1e9dfa: 1a0a 675b                              |000b: const-string v10, "TERM-02" // string@5b67
+  1ea640: 1a00 665b                              |0026: const-string v0, "TERM-01" // string@5b66
+  1ef12c: 1a00 675b                              |0000: const-string v0, "TERM-02" // string@5b67
+  20e1bc: 1a00 b494                              |0000: const-string v0, "https://casablanca-expo.duckdns.org/" // string@94b4
+  21b0a0: 1a03 261e                              |0034: const-string v3, "2.1.0" // string@1e26
+
+EXIT=0

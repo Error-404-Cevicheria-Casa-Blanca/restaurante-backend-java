@@ -14,7 +14,7 @@
    - Despliegue en VPS con Docker Compose (`postgres:17`, Spring Boot Java, Django Waitress, Worker de impresión, Receptor virtual ESC/POS 9100 y Caddy con HTTPS público Let's Encrypt).
    - Endpoints públicos tras Caddy: `https://casablanca-expo.duckdns.org/health`, `/version`, `/api/v1/*`, `/static/*` y panel administrativo/KDS.
 2. **Backend Spring Boot (`restaurante-backend-java`):**
-   - Suite actualizada a **`124` pruebas** tras PR #20 (`docs/evidencias/PRB-72/01-backend-verify-cloud.txt`, `Failures: 0, Errors: 0, Skipped: 0`, Checkstyle `0`, SpotBugs `0`, `EXIT=0`): H5/H6 sesiones multi-terminal, H10 división multi-pedido en mesa, impresión en cola `impresion_cola`, pagos mixtos e idempotencia `client_request_id`.
+   - Suite actualizada a **`124` pruebas** tras PR #20 (`docs/evidencias/PRB-72/01-backend-verify-cloud.txt`, `Failures: 0, Errors: 0, Skipped: 0`, Checkstyle `0`, SpotBugs `0`, `EXIT=0`): H5/H6 sesiones multi-terminal, H10 división multi-pedido en mesa (`PRB-118` cerrado en `Listo` por Max junto con `PRB-114`), impresión en cola `impresion_cola`, pagos mixtos e idempotencia `client_request_id`.
    - *Nota técnica:* `GET /api/v1/version` reporta `"version": "0.2.0"` (versión interna definida en `HealthController.java`), distinta del tag Git de release (`v2.1.0-cloud`). El artefacto `backend-0.0.1-SNAPSHOT.jar` deberá versionarse sin `SNAPSHOT` en un release posterior.
    - Prueba de carga **Locust LAN Q05** (servidor local PostgreSQL 17.12, NO cloud): `648` requests, `0` fallos, `30 s`, `20` usuarios, **`p95 = 57 ms`** (`< 300 ms` RNF LAN), `0` duplicados en `97/97` pedidos. *(La prueba de carga contra `https://casablanca-expo.duckdns.org/` queda marcada como pendiente `[ ]`.)*
 3. **Panel Django, KDS y Receptor Virtual (`restaurante-admin-django`):**
@@ -27,11 +27,12 @@
 
 ---
 
-## 2. Exclusiones Declaradas (`NO VERIFICADO` sin Hardware)
+## 2. Exclusiones y Pendientes Declarados (`NO VERIFICADO`)
 
 - **Impresión física en papel y corte mecánico (`PRB-110`):** `NO VERIFICADO` (validado en red TCP 9100 y bytes ESC/POS con receptor virtual `PRB-116`).
 - **Layout de tablet física (`layout-sw600dp` en `PRB-46`):** `NO VERIFICADO` (validado en 2 celulares Android físicos `TERM-01` / `TERM-02`).
 - **Downgrade de APK `vc3 → vc2` (`04-apk-rollback.txt`):** `NO VERIFICADO` (condicionado a disponer de un `vc2` firmado con `prb95-e2e.jks`).
+- **UAT remota (`PRB-70`) y Capacitación operativa (`PRB-71`):** `PENDIENTE DE EJECUCIÓN / NO VERIFICADO` (sin sesión ejecutada, sin lista de asistentes completada ni firma del dueño; ambos issues permanecen en `TEST` en Jira).
 
 ---
 
@@ -39,7 +40,7 @@
 
 | Repositorio | Commit de `v2.0.0-prod` (`v2.0.0-prod^{commit}`) | Commit actual en `develop` | Plan de tag `v2.1.0-cloud` |
 |---|---|---|---|
-| `restaurante-backend-java` | `56ff34f` | `d53429b` *(+ PR #21)* | Crear desde `main` tras merge `develop → main` (con confirmación) |
+| `restaurante-backend-java` | `56ff34f` | `f2a7bfa` *(PR #21 mergeado; rama `fix/PRB-72-evidencias-vc3-y-uat` en curso)* | Crear desde `main` tras merge `develop → main` (con confirmación) |
 | `restaurante-admin-django` | `f130400` | `c208fec` | Crear desde `main` tras merge `develop → main` (con confirmación) |
 | `restaurante-app-kotlin` | `1fc05b7` *(tag anotado `24ba094`)* | `5a3ca5c` | **Ya existe en `5a3ca5c` — NO recrear** |
 

@@ -2,10 +2,11 @@
 
 - **Sistema:** POS Cevichería La Casa Blanca — Entorno Cloud HTTPS (`https://casablanca-expo.duckdns.org/`)
 - **Manual entregado:** `docs/produccion/MANUAL-OPERATIVO-2-PAGINAS.md` (versión Cloud HTTPS + Contingencia)
+- **Estado de la sesión:** **`PENDIENTE DE EJECUCIÓN / NO VERIFICADO`**
 - **Modalidad:** Videollamada remota / sesión guiada con demo en vivo
 - **Fecha:** `____ / ____ / 2026` *(Completar el día de la sesión)*
 - **Hora de inicio / fin:** `____:____ — ____:____`
-- **Facilitador (Equipo Error 404):** Julio Alexander Pérez Muñoz (QA & DevOps Lead)
+- **Facilitador (Equipo Error 404):** `____________________________________` *(Completar al ejecutar)*
 
 > **Alcance declarado (`NO VERIFICADO` sin hardware):** La capacitación cubre operación en celulares Android (`TERM-01`/`TERM-02`), panel web/KDS cloud y visor virtual de tickets (`<URL_VISOR_PRIVADA>`). La **impresora térmica física (`PRB-110`)** y la **tablet física (`layout-sw600dp`)** quedan declaradas explícitamente como `NO VERIFICADO`.
 
@@ -20,20 +21,20 @@
 
 ---
 
-## 2. Registro de Asistentes y Firmas Reales
+## 2. Registro de Asistentes y Firmas (PENDIENTE DE EJECUCIÓN / NO VERIFICADO)
 
 | # | Nombre y Apellidos | Cargo / Rol | Recibió Manual (Sí/No) | Firma |
 |---|---|---|---|---|
-| 1 | | Dueño / Administrador | | |
-| 2 | | Cajero(a) | | |
-| 3 | | Mozo de Salón | | |
-| 4 | | Cocina / Bar (KDS) | | |
-| 5 | | | | |
+| 1 | | | | `PENDIENTE` |
+| 2 | | | | `PENDIENTE` |
+| 3 | | | | `PENDIENTE` |
+| 4 | | | | `PENDIENTE` |
+| 5 | | | | `PENDIENTE` |
 
 ---
 
 ## 3. Evidencia Requerida para Cierre de `PRB-71`
-- [ ] Fotografía o PDF escaneado de esta lista con firmas reales guardado en `docs/evidencias/PRB-71/`.
+- [ ] Fotografía o PDF escaneado de esta lista firmada al concluir la sesión, guardado en `docs/evidencias/PRB-71/`.
 - [ ] Captura de la videollamada / fotografía del manual operativo de 2 páginas disponible para operación guardado en `docs/evidencias/PRB-71/`.
 
-*(Declaración de integridad: no se simulan firmas ni asistencia. Hasta adjuntar las evidencias reales, `PRB-71` se mantiene pendiente de verificación formal.)*
+*(Declaración de integridad: sesión en estado **`PENDIENTE DE EJECUCIÓN / NO VERIFICADO`**. No se registran asistentes ni firmas hasta ejecutar la capacitación y adjuntar la evidencia correspondiente; `PRB-71` permanece en estado `TEST` en Jira.)*
