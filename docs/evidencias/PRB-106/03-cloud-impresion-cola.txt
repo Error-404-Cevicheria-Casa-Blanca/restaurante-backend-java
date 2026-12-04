@@ -1,0 +1,11 @@
+=== VERIFICACION CLOUD COLA DE IMPRESION PRB-106 (2026-12-03 19:06:29 -05:00) ===
+GET https://casablanca-expo.duckdns.org/api/v1/mesas/1/impresion -> 200 OK
+{
+  "tipo": "PRECUENTA",
+  "estado": "IMPRESO",
+  "intentos": 1,
+  "job_id": "print-mesa-1-1",
+  "mesa_id": 1,
+  "mensaje_error": null,
+  "fecha_solicitud": "2026-12-03T15:01:29.589116Z"
+}

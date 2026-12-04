@@ -33,8 +33,11 @@ import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
@@ -645,34 +648,67 @@ public class PedidoService {
             }
         }
 
-        Pedido pedidoOrigen = pedidosActivos.get(0);
-        List<DetallePedido> itemsAMover = new ArrayList<>();
-        for (Integer itemId : request.getItemIds()) {
-            DetallePedido encontrado = pedidoOrigen.getDetalles().stream()
-                    .filter(dp -> dp.getId() != null && dp.getId().equals(itemId))
-                    .findFirst()
-                    .orElseThrow(() -> new RecursoNoEncontradoException(
-                            "Ítem con ID " + itemId + " no pertenece al pedido activo de la mesa " + mesaOrigenId
-                    ));
-            itemsAMover.add(encontrado);
+        Set<Integer> idsSolicitados = new LinkedHashSet<>();
+        for (Integer rawId : request.getItemIds()) {
+            if (rawId == null || !idsSolicitados.add(rawId)) {
+                throw new IllegalArgumentException(
+                        "No se permiten item_ids nulos ni duplicados al dividir la cuenta"
+                );
+            }
         }
 
-        if (itemsAMover.size() >= pedidoOrigen.getDetalles().size()) {
+        Map<DetallePedido, Pedido> duenoPorItem = new LinkedHashMap<>();
+        for (Integer itemId : idsSolicitados) {
+            DetallePedido encontrado = null;
+            Pedido pedidoDueno = null;
+            for (Pedido candidato : pedidosActivos) {
+                if (candidato.getDetalles() == null) {
+                    continue;
+                }
+                for (DetallePedido dp : candidato.getDetalles()) {
+                    if (dp.getId() != null && dp.getId().equals(itemId)) {
+                        encontrado = dp;
+                        pedidoDueno = candidato;
+                        break;
+                    }
+                }
+                if (encontrado != null) {
+                    break;
+                }
+            }
+            if (encontrado == null) {
+                throw new RecursoNoEncontradoException(
+                        "Ítem con ID " + itemId + " no pertenece a ningún pedido activo de la mesa " + mesaOrigenId
+                );
+            }
+            duenoPorItem.put(encontrado, pedidoDueno);
+        }
+
+        int totalItemsActivosMesa = pedidosActivos.stream()
+                .mapToInt(p -> p.getDetalles() != null ? p.getDetalles().size() : 0)
+                .sum();
+
+        if (duenoPorItem.size() >= totalItemsActivosMesa) {
             throw new ConflictoOperacionException(
                     "No se pueden separar todos los ítems en una división; debe quedar al menos un ítem en la cuenta original"
             );
         }
 
+        Pedido pedidoReferencia = duenoPorItem.values().iterator().next();
         Pedido nuevoPedido = new Pedido(
                 mesaDestino,
-                pedidoOrigen.getMozo(),
-                pedidoOrigen.getEstado(),
+                pedidoReferencia.getMozo(),
+                pedidoReferencia.getEstado(),
                 BigDecimal.ZERO
         );
 
-        for (DetallePedido itemOriginal : itemsAMover) {
+        Set<Pedido> pedidosAfectados = new LinkedHashSet<>(duenoPorItem.values());
+
+        for (Map.Entry<DetallePedido, Pedido> entry : duenoPorItem.entrySet()) {
+            DetallePedido itemOriginal = entry.getKey();
+            Pedido pedidoDueno = entry.getValue();
             List<ModificadorItemDto> modsPrevios = obtenerModificadoresDeDetalle(itemOriginal);
-            pedidoOrigen.getDetalles().remove(itemOriginal);
+            pedidoDueno.getDetalles().remove(itemOriginal);
 
             DetallePedido clon = new DetallePedido(
                     itemOriginal.getProducto(),
@@ -681,6 +717,9 @@ public class PedidoService {
                     itemOriginal.getNotas(),
                     itemOriginal.getSubtotal()
             );
+            if (itemOriginal.getEstadoItem() != null) {
+                clon.setEstadoItem(itemOriginal.getEstadoItem());
+            }
             if (itemOriginal.getModificadoresJson() != null && !itemOriginal.getModificadoresJson().isBlank()) {
                 clon.setModificadoresJson(itemOriginal.getModificadoresJson());
             } else if (!modsPrevios.isEmpty()) {
@@ -695,12 +734,6 @@ public class PedidoService {
             }
         }
 
-        BigDecimal nuevoTotalOrigen = pedidoOrigen.getDetalles().stream()
-                .map(DetallePedido::getSubtotal)
-                .reduce(BigDecimal.ZERO, BigDecimal::add)
-                .setScale(2, RoundingMode.HALF_UP);
-        pedidoOrigen.setTotal(nuevoTotalOrigen);
-
         BigDecimal nuevoTotalDestino = nuevoPedido.getDetalles().stream()
                 .map(DetallePedido::getSubtotal)
                 .reduce(BigDecimal.ZERO, BigDecimal::add)
@@ -709,26 +742,81 @@ public class PedidoService {
 
         if (!mesaDestino.getId().equals(mesaOrigen.getId())) {
             mesaDestino.setEstado(EstadoMesa.OCUPADA);
-            mesaDestino.setMozo(pedidoOrigen.getMozo());
+            mesaDestino.setMozo(pedidoReferencia.getMozo());
             mesaDestino.setFechaApertura(LocalDateTime.now());
             mesaDestino.setFechaCierre(null);
             mesaRepository.save(mesaDestino);
         }
 
-        Pedido origenGuardado = pedidoRepository.save(pedidoOrigen);
         Pedido nuevoGuardado = pedidoRepository.save(nuevoPedido);
 
-        registrarEvento(origenGuardado.getId(), origenGuardado.getEstado(), origenGuardado.getEstado(),
-                username, "División de cuenta hacia pedido #" + nuevoGuardado.getId());
-        registrarEvento(nuevoGuardado.getId(), null, nuevoGuardado.getEstado(),
-                username, "Cuenta generada por división desde pedido #" + origenGuardado.getId());
+        Pedido origenRepresentativo = null;
+        StringBuilder idsOrigenes = new StringBuilder();
+        for (Pedido afectado : pedidosAfectados) {
+            if (idsOrigenes.length() > 0) {
+                idsOrigenes.append(", #");
+            } else {
+                idsOrigenes.append("#");
+            }
+            idsOrigenes.append(afectado.getId());
 
-        BigDecimal totalCombinado = nuevoTotalOrigen.add(nuevoTotalDestino).setScale(2, RoundingMode.HALF_UP);
+            EstadoPedido estadoPrevio = afectado.getEstado();
+            BigDecimal nuevoTotalAfectado = afectado.getDetalles().stream()
+                    .map(DetallePedido::getSubtotal)
+                    .reduce(BigDecimal.ZERO, BigDecimal::add)
+                    .setScale(2, RoundingMode.HALF_UP);
+            afectado.setTotal(nuevoTotalAfectado);
+
+            if (afectado.getDetalles().isEmpty()) {
+                String motivoConsolidacion = "Ítems trasladados por división hacia pedido #" + nuevoGuardado.getId();
+                afectado.setEstado(EstadoPedido.ANULADO);
+                afectado.setMotivoAnulacion(motivoConsolidacion);
+                Pedido guardadoVacio = pedidoRepository.save(afectado);
+                if (guardadoVacio.getId() != null) {
+                    motivosAnulacion.put(guardadoVacio.getId(), motivoConsolidacion);
+                }
+                registrarEvento(guardadoVacio.getId(), estadoPrevio, EstadoPedido.ANULADO,
+                        username, motivoConsolidacion);
+            } else {
+                Pedido guardadoActivo = pedidoRepository.save(afectado);
+                if (origenRepresentativo == null) {
+                    origenRepresentativo = guardadoActivo;
+                }
+                registrarEvento(guardadoActivo.getId(), estadoPrevio, guardadoActivo.getEstado(),
+                        username, "División de cuenta hacia pedido #" + nuevoGuardado.getId());
+            }
+        }
+
+        if (origenRepresentativo == null) {
+            for (Pedido p : pedidosActivos) {
+                if (p.getEstado() != EstadoPedido.ANULADO && p.getEstado() != EstadoPedido.COBRADO
+                        && p.getDetalles() != null && !p.getDetalles().isEmpty()) {
+                    origenRepresentativo = p;
+                    break;
+                }
+            }
+        }
+        if (origenRepresentativo == null) {
+            throw new ConflictoOperacionException(
+                    "No quedó un pedido activo remanente en la mesa origen tras la división"
+            );
+        }
+
+        registrarEvento(nuevoGuardado.getId(), null, nuevoGuardado.getEstado(),
+                username, "Cuenta generada por división desde pedido " + idsOrigenes);
+
+        BigDecimal totalRestanteOrigen = pedidosActivos.stream()
+                .filter(p -> p.getEstado() != EstadoPedido.ANULADO && p.getEstado() != EstadoPedido.COBRADO)
+                .map(Pedido::getTotal)
+                .reduce(BigDecimal.ZERO, BigDecimal::add)
+                .setScale(2, RoundingMode.HALF_UP);
+
+        BigDecimal totalCombinado = totalRestanteOrigen.add(nuevoTotalDestino).setScale(2, RoundingMode.HALF_UP);
 
         return new DivisionMesaResponse(
                 mesaOrigen.getId(),
                 mesaDestino.getId(),
-                construirPedidoResponse(origenGuardado),
+                construirPedidoResponse(origenRepresentativo),
                 construirPedidoResponse(nuevoGuardado),
                 totalCombinado
         );

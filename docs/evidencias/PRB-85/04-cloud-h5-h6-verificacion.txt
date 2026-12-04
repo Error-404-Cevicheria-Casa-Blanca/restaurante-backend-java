@@ -1,0 +1,19 @@
+=== VERIFICACION CLOUD HTTPS H5/H6 (2026-12-03 19:06:29 -05:00) ===
+Endpoint base: https://casablanca-expo.duckdns.org
+GET /health -> 200 {"status": "UP", "db": "UP", "version": "0.2.0", "uptime_seg": 31152}
+GET /version -> 200 {"version": "0.2.0", "servicio": "restaurante-backend-java", "entorno": "produccion-lan"}
+
+1) Login simultaneo del mismo usuario (mozo_01) en 2 terminales fisicas:
+   Celular 1 (TERM-01) JWT claims: {"jti": "<REDACTED_JTI>", "sub": "3", "nombre": "mozo_01", "rol": "MOZO", "iat": 1796342791, "exp": 1796385991, "sesion_id": 27, "terminal_codigo": "TERM-01"}
+   Celular 2 (TERM-02) JWT claims: {"jti": "<REDACTED_JTI>", "sub": "3", "nombre": "mozo_01", "rol": "MOZO", "iat": 1796342791, "exp": 1796385991, "sesion_id": 28, "terminal_codigo": "TERM-02"}
+
+2) Verificacion H5 — GET /api/v1/auth/me aislado por token:
+   Celular 1 /auth/me -> terminal: {"id": 1, "codigo": "TERM-01", "nombre": "Tablet Salón Principal"}
+   Celular 2 /auth/me -> terminal: {"id": 2, "codigo": "TERM-02", "nombre": "Tablet Segundo Piso / Terraza"}
+
+3) Verificacion H6 — POST /api/v1/auth/logout cierra SesionMozo individual:
+   POST /auth/logout (Celular 1) -> HTTP 204
+   GET /auth/me (Celular 1 revocado) -> HTTP 401
+   GET /auth/me (Celular 2 sigue activo) -> HTTP 200 terminal={"id": 2, "codigo": "TERM-02", "nombre": "Tablet Segundo Piso / Terraza"}
+   POST /auth/logout (Celular 2) -> HTTP 204
+   Login posterior sin terminal_codigo -> usuario.terminal = None (confirma fin != NULL en sesion_mozo)
