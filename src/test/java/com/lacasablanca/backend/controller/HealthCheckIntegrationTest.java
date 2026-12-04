@@ -46,11 +46,13 @@ class HealthCheckIntegrationTest {
         mockMvc.perform(get("/api/v1/version"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.version").value("0.2.0"))
+                .andExpect(jsonPath("$.commit").isNotEmpty())
                 .andExpect(jsonPath("$.servicio").value("restaurante-backend-java"));
 
         mockMvc.perform(get("/version"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.version").value("0.2.0"));
+                .andExpect(jsonPath("$.version").value("0.2.0"))
+                .andExpect(jsonPath("$.commit").isNotEmpty());
     }
 
     @Test

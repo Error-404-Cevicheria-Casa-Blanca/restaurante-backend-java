@@ -1,0 +1,52 @@
+$ curl.exe -i -s -H Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJqdGkiOiJkY2MwNzcwYi0wNzZjLTRlN2QtOTQ2ZS0zYzQ0NWYxZjg4YjciLCJzdWIiOiIzIiwibm9tYnJlIjoibW96b18wMSIsInJvbCI6Ik1PWk8iLCJpYXQiOjE3OTYzNDg1NzEsImV4cCI6MTc5NjM5MTc3MSwic2VzaW9uX2lkIjozMSwidGVybWluYWxfY29kaWdvIjoiVEVSTS0wMSJ9.<REDACTED_SIG_TERM01> https://casablanca-expo.duckdns.org/api/v1/pedidos?mesa_id=1
+HTTP/1.1 200 OK
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Content-Type: application/json
+Date: Fri, 04 Dec 2026 01:42:52 GMT
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: same-origin
+Referrer-Policy: same-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Vary: Accept-Encoding
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Frame-Options: DENY
+X-Xss-Protection: 0
+Transfer-Encoding: chunked
+
+[{"id":1,"estado":"SERVIDO","subtotal":40.68,"igv":7.32,"total":48.00,"items":[{"id":1,"estacion":"BARRA_FRIA","cantidad":1,"notas":"Verificacion cloud PRB-115","subtotal":48.00,"modificadores":[],"estado":"SERVIDO","producto_id":4,"producto_nombre":"Ceviche Clásico Casa Blanca","precio_unitario":48.00}],"replay":false,"eventos":[{"usuario":"admin_casablanca","motivo":"Avance en KDS a COCINANDO","fecha":"2026-12-03T18:55:35.052941","estado_anterior":"PENDIENTE","estado_nuevo":"COCINANDO"},{"usuario":"admin_casablanca","motivo":"Avance en KDS a LISTO","fecha":"2026-12-03T18:55:48.778311","estado_anterior":"COCINANDO","estado_nuevo":"LISTO"},{"usuario":"admin_casablanca","motivo":"Avance en KDS a SERVIDO","fecha":"2026-12-03T18:55:56.105231","estado_anterior":"LISTO","estado_nuevo":"SERVIDO"}],"mesa_id":1,"mozo_id":3,"mozo_nombre":"mozo_01","fecha_creacion":"2026-12-03T15:01:29.575335","items_por_estacion":{"BARRA_FRIA":[{"id":1,"estacion":"BARRA_FRIA","cantidad":1,"notas":"Verificacion cloud PRB-115","subtotal":48.00,"modificadores":[],"estado":"SERVIDO","producto_id":4,"producto_nombre":"Ceviche Clásico Casa Blanca","precio_unitario":48.00}]},"client_request_id":null,"motivo_anulacion":null,"para_llevar":false,"tipo_pedido":"SALON","cliente_nombre":null},{"id":2,"estado":"ANULADO","subtotal":48.31,"igv":8.69,"total":57.00,"items":[{"id":2,"estacion":"BARRA_FRIA","cantidad":1,"notas":null,"subtotal":25.00,"modificadores":[],"estado":"PENDIENTE","producto_id":1,"producto_nombre":"Leche de Tigre Clásica","precio_unitario":25.00},{"id":3,"estacion":"BARRA_FRIA","cantidad":1,"notas":null,"subtotal":32.00,"modificadores":[],"estado":"PENDIENTE","producto_id":2,"producto_nombre":"Causa de Pulpa de Cangrejo","precio_unitario":32.00}],"replay":false,"eventos":[{"usuario":"mozo_01","motivo":"Creación de comanda","fecha":"2026-12-03T13:30:27.104235717","estado_anterior":null,"estado_nuevo":"PENDIENTE"},{"usuario":"3","motivo":"Limpieza post-prueba PRB-46 conservando pedido #1 de PRB-115","fecha":"2026-12-03T19:17:04.536101638","estado_anterior":"PENDIENTE","estado_nuevo":"ANULADO"}],"mesa_id":1,"mozo_id":3,"mozo_nombre":"mozo_01","fecha_creacion":"2026-12-03T13:30:27.012748","items_por_estacion":{"BARRA_FRIA":[{"id":2,"estacion":"BARRA_FRIA","cantidad":1,"notas":null,"subtotal":25.00,"modificadores":[],"estado":"PENDIENTE","producto_id":1,"producto_nombre":"Leche de Tigre Clásica","precio_unitario":25.00},{"id":3,"estacion":"BARRA_FRIA","cantidad":1,"notas":null,"subtotal":32.00,"modificadores":[],"estado":"PENDIENTE","producto_id":2,"producto_nombre":"Causa de Pulpa de Cangrejo","precio_unitario":32.00}]},"client_request_id":"4f779a4b-f5c1-425a-9621-a56759cb4381","motivo_anulacion":"Limpieza post-prueba PRB-46 conservando pedido #1 de PRB-115","para_llevar":false,"tipo_pedido":"SALON","cliente_nombre":null}]
+EXIT=0
+
+$ curl.exe -i -s -H Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJqdGkiOiJkY2MwNzcwYi0wNzZjLTRlN2QtOTQ2ZS0zYzQ0NWYxZjg4YjciLCJzdWIiOiIzIiwibm9tYnJlIjoibW96b18wMSIsInJvbCI6Ik1PWk8iLCJpYXQiOjE3OTYzNDg1NzEsImV4cCI6MTc5NjM5MTc3MSwic2VzaW9uX2lkIjozMSwidGVybWluYWxfY29kaWdvIjoiVEVSTS0wMSJ9.<REDACTED_SIG_TERM01> https://casablanca-expo.duckdns.org/api/v1/mesas/1/cuenta
+HTTP/1.1 200 OK
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Content-Type: application/json
+Date: Fri, 04 Dec 2026 01:42:54 GMT
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: same-origin
+Referrer-Policy: same-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Frame-Options: DENY
+X-Xss-Protection: 0
+Transfer-Encoding: chunked
+
+{"pedidos":[{"id":1,"estado":"SERVIDO","total":48.00}],"items":[{"nombre":"Ceviche Clásico Casa Blanca","cantidad":1,"modificadores":[],"precio_unitario":48.00,"subtotal_linea":48.00}],"subtotal":40.68,"igv":7.32,"total":48.00,"mesa_id":1,"propina_sugerida":4.80,"impresion_job_id":"print-mesa-1-1","estado_impresion":"IMPRESO","intentos_impresion":1}
+EXIT=0

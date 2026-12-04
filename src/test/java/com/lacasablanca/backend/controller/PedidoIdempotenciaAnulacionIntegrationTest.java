@@ -60,6 +60,15 @@ class PedidoIdempotenciaAnulacionIntegrationTest {
     @Autowired
     private PedidoRepository pedidoRepository;
 
+    @Autowired
+    private com.lacasablanca.backend.repository.UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private com.lacasablanca.backend.security.JwtUtil jwtUtil;
+
+    @Autowired
+    private com.lacasablanca.backend.exception.GlobalExceptionHandler globalExceptionHandler;
+
     private String tokenMozo;
 
     @BeforeEach
@@ -291,5 +300,37 @@ class PedidoIdempotenciaAnulacionIntegrationTest {
                 .andExpect(jsonPath("$.subtotal").value(59.32))
                 .andExpect(jsonPath("$.igv").value(10.68))
                 .andExpect(jsonPath("$.eventos", hasSize(2)));
+    }
+
+    @Test
+    @DisplayName("PRB-118: Un MOZO distinto al responsable de la mesa/pedido recibe 403 Forbidden al intentar anular")
+    void mozoAjenoNoPuedeAnularPedidoDeOtroMozo() throws Exception {
+        JsonNode creado = crearPedidoBase(UUID.randomUUID().toString());
+        int pedidoId = creado.get("id").asInt();
+
+        com.lacasablanca.backend.model.Usuario mozoBase = usuarioRepository.findByUsername("mozo_01").orElseThrow();
+        com.lacasablanca.backend.model.Usuario mozoAjeno = usuarioRepository.findByUsername("mozo_ajeno_prb118")
+                .orElseGet(() -> usuarioRepository.save(new com.lacasablanca.backend.model.Usuario(
+                        "mozo_ajeno_prb118",
+                        mozoBase.getClaveHash(),
+                        mozoBase.getRol()
+                )));
+        String tokenMozoAjeno = jwtUtil.generarToken(mozoAjeno.getId(), mozoAjeno.getUsername(), "MOZO");
+
+        AnularPedidoRequest reqAnular = new AnularPedidoRequest("Intento de anulación desde mozo no asignado");
+        mockMvc.perform(post("/api/v1/pedidos/" + pedidoId + "/anular")
+                        .header("Authorization", "Bearer " + tokenMozoAjeno)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(reqAnular)))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @DisplayName("PRB-118: GlobalExceptionHandler traduce ObjectOptimisticLockingFailureException (@Version) a 409 Conflict")
+    void optimisticLockExceptionRetorna409Conflict() {
+        var resp = globalExceptionHandler.handleOptimisticLock(
+                new org.springframework.orm.ObjectOptimisticLockingFailureException(Pedido.class, 1)
+        );
+        assertEquals(org.springframework.http.HttpStatus.CONFLICT, resp.getStatusCode());
     }
 }

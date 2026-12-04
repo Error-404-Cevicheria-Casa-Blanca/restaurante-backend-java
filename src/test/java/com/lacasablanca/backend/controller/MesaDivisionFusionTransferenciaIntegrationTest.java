@@ -243,4 +243,83 @@ class MesaDivisionFusionTransferenciaIntegrationTest {
                         .content(objectMapper.writeValueAsString(new TransferirMesaRequest(10))))
                 .andExpect(status().isConflict());
     }
+
+    @Test
+    @DisplayName("PRB-118 (H10 Opción A): Dividir mesa con múltiples pedidos activos resuelve ítems de cualquier pedido sin perder cuadre")
+    void dividirMesaConMultiplesPedidosActivosSoportaCualquierPedidoActivo() throws Exception {
+        // 1. Crear pedido inicial en mesa 1 (Ceviche S/ 48 + Chicharrón S/ 35 = S/ 83)
+        MvcResult resP1 = mockMvc.perform(post("/api/v1/pedidos")
+                        .header("Authorization", "Bearer " + tokenMozo)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new CrearPedidoRequest(
+                                1,
+                                List.of(
+                                        new ItemPedidoRequest(1, 1, "Pedido 1 item A"),
+                                        new ItemPedidoRequest(2, 1, "Pedido 1 item B")
+                                ),
+                                "uuid-prb118-m1-p1"
+                        ))))
+                .andExpect(status().isCreated())
+                .andReturn();
+        JsonNode jsonP1 = objectMapper.readTree(resP1.getResponse().getContentAsString());
+        int itemAntiguoA = jsonP1.get("items").get(0).get("id").asInt();
+        int itemAntiguoB = jsonP1.get("items").get(1).get("id").asInt();
+
+        // 2. Crear pedido en mesa 2 (Jalea S/ 15) y fusionarlo hacia mesa 1 -> mesa 1 queda con 2 pedidos activos
+        MvcResult resP2 = mockMvc.perform(post("/api/v1/pedidos")
+                        .header("Authorization", "Bearer " + tokenMozo)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new CrearPedidoRequest(
+                                2,
+                                List.of(new ItemPedidoRequest(3, 1, "Pedido 2 fusionado")),
+                                "uuid-prb118-m2-p2"
+                        ))))
+                .andExpect(status().isCreated())
+                .andReturn();
+        int itemReciente = objectMapper.readTree(resP2.getResponse().getContentAsString())
+                .get("items").get(0).get("id").asInt();
+
+        mockMvc.perform(post("/api/v1/mesas/1/fusionar")
+                        .header("Authorization", "Bearer " + tokenMozo)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new FusionarMesasRequest(2))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.pedidos", hasSize(2)))
+                .andExpect(jsonPath("$.total").value(98.00));
+
+        // 3. Intentar separar TODOS los ítems activos de ambos pedidos -> 409 Conflict
+        mockMvc.perform(post("/api/v1/mesas/1/dividir")
+                        .header("Authorization", "Bearer " + tokenMozo)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(
+                                new DividirMesaRequest(List.of(itemAntiguoA, itemAntiguoB, itemReciente), 3))))
+                .andExpect(status().isConflict());
+
+        // 4. Dividir moviendo 1 ítem del pedido antiguo (S/ 35) + el único ítem del pedido fusionado (S/ 15) a mesa 3
+        mockMvc.perform(post("/api/v1/mesas/1/dividir")
+                        .header("Authorization", "Bearer " + tokenMozo)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(
+                                new DividirMesaRequest(List.of(itemAntiguoB, itemReciente), 3))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.mesa_origen_id").value(1))
+                .andExpect(jsonPath("$.mesa_destino_id").value(3))
+                .andExpect(jsonPath("$.pedido_origen.total").value(48.00))
+                .andExpect(jsonPath("$.pedido_nuevo.total").value(50.00))
+                .andExpect(jsonPath("$.pedido_nuevo.items", hasSize(2)))
+                .andExpect(jsonPath("$.total_combinado").value(98.00));
+
+        // 5. Mesa 1 conserva solo 1 pedido activo (S/ 48.00, sin pedidos vacíos) y Mesa 3 tiene S/ 50.00
+        mockMvc.perform(get("/api/v1/mesas/1/cuenta")
+                        .header("Authorization", "Bearer " + tokenMozo))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.pedidos", hasSize(1)))
+                .andExpect(jsonPath("$.total").value(48.00));
+
+        mockMvc.perform(get("/api/v1/mesas/3/cuenta")
+                        .header("Authorization", "Bearer " + tokenMozo))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.pedidos", hasSize(1)))
+                .andExpect(jsonPath("$.total").value(50.00));
+    }
 }
