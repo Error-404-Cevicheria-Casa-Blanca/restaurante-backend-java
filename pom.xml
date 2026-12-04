@@ -100,6 +100,20 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
 
+            <plugin>
+                <groupId>io.github.git-commit-id</groupId>
+                <artifactId>git-commit-id-maven-plugin</artifactId>
+                <configuration>
+                    <failOnNoGitDirectory>false</failOnNoGitDirectory>
+                    <failOnUnableToExtractRepoInfo>false</failOnUnableToExtractRepoInfo>
+                    <generateGitPropertiesFile>true</generateGitPropertiesFile>
+                    <includeOnlyProperties>
+                        <includeOnlyProperty>^git\.commit\.id(\.abbrev)?$</includeOnlyProperty>
+                        <includeOnlyProperty>^git\.branch$</includeOnlyProperty>
+                    </includeOnlyProperties>
+                </configuration>
+            </plugin>
+
             <!-- 1. JaCoCo: Cobertura de pruebas unitarias e integración (Criterio PRB-23: > 70%) -->
             <plugin>
                 <groupId>org.jacoco</groupId>

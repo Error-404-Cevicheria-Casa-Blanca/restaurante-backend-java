@@ -1,0 +1,25 @@
+$ curl.exe -i -s -H Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJqdGkiOiJkY2MwNzcwYi0wNzZjLTRlN2QtOTQ2ZS0zYzQ0NWYxZjg4YjciLCJzdWIiOiIzIiwibm9tYnJlIjoibW96b18wMSIsInJvbCI6Ik1PWk8iLCJpYXQiOjE3OTYzNDg1NzEsImV4cCI6MTc5NjM5MTc3MSwic2VzaW9uX2lkIjozMSwidGVybWluYWxfY29kaWdvIjoiVEVSTS0wMSJ9.<REDACTED_SIG_TERM01> https://casablanca-expo.duckdns.org/api/v1/mesas/1/impresion
+HTTP/1.1 200 OK
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Content-Type: application/json
+Date: Fri, 04 Dec 2026 01:42:54 GMT
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: same-origin
+Referrer-Policy: same-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Frame-Options: DENY
+X-Xss-Protection: 0
+Transfer-Encoding: chunked
+
+{"tipo":"PRECUENTA","estado":"IMPRESO","intentos":1,"job_id":"print-mesa-1-1","mesa_id":1,"mensaje_error":null,"fecha_solicitud":"2026-12-03T15:01:29.589116Z"}
+EXIT=0

@@ -1,8 +1,10 @@
 package com.lacasablanca.backend.exception;
 
+import jakarta.persistence.OptimisticLockException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -41,10 +43,22 @@ public class GlobalExceptionHandler {
                 .body(Map.of("mensaje", ex.getMessage()));
     }
 
+    @ExceptionHandler({ObjectOptimisticLockingFailureException.class, OptimisticLockException.class})
+    public ResponseEntity<Map<String, String>> handleOptimisticLock(Exception ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(Map.of(
+                        "mensaje",
+                        "Conflicto de concurrencia: el pedido o recurso fue modificado por otra terminal"
+                ));
+    }
+
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<Map<String, String>> handleAccessDenied(AccessDeniedException ex) {
+        String detalle = (ex.getMessage() != null && ex.getMessage().startsWith("Acceso denegado:"))
+                ? ex.getMessage()
+                : "Acceso denegado: solo MOZO o ADMIN pueden realizar esta acción";
         return ResponseEntity.status(HttpStatus.FORBIDDEN)
-                .body(Map.of("mensaje", "Acceso denegado: solo MOZO o ADMIN pueden realizar esta acción"));
+                .body(Map.of("mensaje", detalle));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

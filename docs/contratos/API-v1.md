@@ -183,3 +183,15 @@ Respuesta:
 - 404 **[CONFIRMADO]**: Mesa, producto o mozo no encontrado.
 - 409 **[CONFIRMADO]**: Mesa no disponible (ya está `OCUPADA` o `CUENTA_SOLICITADA`) o producto no disponible (`disponible=false`).
 - Fallo en un detalle → Rollback completo `@Transactional` (la mesa permanece en `LIBRE` y no se persiste el pedido) **[CONFIRMADO]**.
+
+## POST /api/v1/mesas/{id}/dividir  (PRB-75 / PRB-118 — H10 Opción A) **[CONFIRMADO]**
+Request:
+```json
+{"item_ids": [12, 15], "mesa_destino_id": 3}
+```
+- **Decisión de contrato H10 (`PRB-118` — Opción A: soporte multi-pedido real):**
+  - El backend resuelve cada `item_id` sobre **todos los pedidos activos** (`estado` distinto de `COBRADO` y `ANULADO`) de la mesa origen, permitiendo dividir ítems del pedido más reciente, de pedidos previos o combinados tras una fusión de mesas.
+  - **Invariante de mesa origen no vacía:** se exige `1 <= item_ids.size < total_items_activos_mesa_origen` (si se intentan mover todos los ítems activos de la mesa, responde `409 Conflict`). No se aceptan `item_ids` nulos ni duplicados (`400 Bad Request`).
+  - Si uno de los sub-pedidos activos de la mesa origen queda con `0` ítems tras trasladar sus líneas (existiendo otro pedido activo remanente en la mesa origen), dicho sub-pedido vacío pasa automáticamente a `ANULADO` con motivo de trazabilidad hacia el nuevo pedido, evitando comandas vacías en KDS/cuenta.
+  - `total_combinado` refleja la suma exacta de todos los pedidos activos remanentes en la mesa origen más el `pedido_nuevo` en la mesa destino.
+  - **Nota de convivencia con UI Android (`vc3`):** `GET /api/v1/pedidos?mesa_id=X` devuelve el arreglo completo de pedidos ordenado por `fecha_creacion DESC`; la vista móvil actual muestra en lectura el pedido activo más reciente, mientras que `GET /api/v1/mesas/{id}/cuenta` y `POST /api/v1/mesas/{id}/dividir` soportan múltiples pedidos activos sin conflicto.

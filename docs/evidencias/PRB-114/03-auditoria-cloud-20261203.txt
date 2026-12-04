@@ -1,0 +1,13 @@
+=== AUDITORIA GITHUB BRANCH PROTECTION & SECRET SCAN PRB-114 (2026-12-03 19:08:55 -05:00) ===
+
+restaurante-backend-java [develop] -> protected=True | required_checks=['Build, Test, Checkstyle, SpotBugs & JaCoCo (JDK 17)'] | required_reviews=1
+restaurante-backend-java [main] -> protected=True | required_checks=['Build, Test, Checkstyle, SpotBugs & JaCoCo (JDK 17)'] | required_reviews=1
+restaurante-admin-django [develop] -> protected=True | required_checks=['Flake8, Django Check & Pytest', 'Pytest — PostgreSQL 17 (H8)'] | required_reviews=1
+restaurante-admin-django [main] -> protected=True | required_checks=['Flake8, Django Check & Pytest', 'Pytest — PostgreSQL 17 (H8)'] | required_reviews=1
+restaurante-app-kotlin [develop] -> protected=True | required_checks=['Test, Detekt & AssembleDebug (JDK 17)'] | required_reviews=1
+restaurante-app-kotlin [main] -> protected=True | required_checks=['Test, Detekt & AssembleDebug (JDK 17)'] | required_reviews=1
+
+=== VERIFICACION DE ARCHIVOS .env / LLAVES PRIVADAS EN LOS 3 REPOSITORIOS ===
+restaurante-backend-java -> archivos sensibles versionados (.env/.pem/.key/.jks): 0 []
+restaurante-admin-django -> archivos sensibles versionados (.env/.pem/.key/.jks): 0 []
+restaurante-app-kotlin -> archivos sensibles versionados (.env/.pem/.key/.jks): 0 []
