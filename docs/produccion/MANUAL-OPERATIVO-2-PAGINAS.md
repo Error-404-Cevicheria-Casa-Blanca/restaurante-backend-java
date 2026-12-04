@@ -29,7 +29,7 @@
 
 ### 3. Cierre del Turno
 1. Realizar el **Arqueo y Cierre de Caja** en `https://casablanca-expo.duckdns.org/` comparando efectivo físico vs. `monto_esperado`.
-2. El servidor cloud ejecuta respaldo periódico de PostgreSQL (`pg_dump -Fc`) en el VPS con verificación de restauración en `casablanca_restore_test`.
+2. Respaldo periódico de PostgreSQL (`pg_dump -Fc`) configurado; verificación de restore en VPS pendiente de adjuntar en `PRB-72`.
 
 ---
 
