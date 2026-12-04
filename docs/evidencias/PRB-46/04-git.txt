@@ -1,0 +1,36 @@
+ M docs/evidencias/PRB-46/04-git.txt
+ M docs/evidencias/PRB-46/CIERRE.md
+commit fb5467c05f66d62fa47073aea81256621b1c4aae
+Author: maxmunoz-debug <max.munoz@tecsup.edu.pe>
+Date:   Mon Nov 30 17:05:14 2026 -0500
+
+    fix(PRB-46): limpiar bloqueos en BD y memoria entre tests, usar EntityGraph LAZY y aislar logout H6
+
+ docs/evidencias/PRB-46/02-green-mvn-verify.txt     | 236 ++++++++++-----------
+ docs/evidencias/PRB-46/03-live-postgres-h5-h6.txt  |  25 ++-
+ .../com/lacasablanca/backend/model/SesionMozo.java |   4 +-
+ .../backend/repository/SesionMozoRepository.java   |   8 +
+ .../lacasablanca/backend/service/AuthService.java  |   9 +
+ .../backend/controller/AuthControllerTest.java     |  52 ++++-
+ .../controller/AuthRolesPinIntegrationTest.java    |   6 +
+ 7 files changed, 202 insertions(+), 138 deletions(-)
+
+commit 6b738c6193d3e9a5a03ba631db3bfac2421bf529
+Author: maxmunoz-debug <max.munoz@tecsup.edu.pe>
+Date:   Mon Nov 30 16:13:39 2026 -0500
+
+    fix(PRB-46): resolver H5 (/auth/me multi-terminal por token) y H6 (cerrar sesion_mozo en logout)
+
+ docs/contratos/API-v1.md                           |   5 +
+ docs/evidencias/PRB-46/01-red-h5-h6.txt            | 454 +++++++++++++++++++++
+ docs/evidencias/PRB-46/02-green-mvn-verify.txt     | 381 +++++++++++++++++
+ docs/evidencias/PRB-46/03-live-postgres-h5-h6.txt  |  31 ++
+ docs/evidencias/PRB-46/04-git.txt                  |  28 ++
+ docs/evidencias/PRB-46/CIERRE.md                   |  39 ++
+ .../com/lacasablanca/backend/model/SesionMozo.java |   4 +-
+ .../backend/security/JwtAuthenticationFilter.java  |   1 +
+ .../com/lacasablanca/backend/security/JwtUtil.java |  23 ++
+ .../lacasablanca/backend/service/AuthService.java  | 100 ++++-
+ .../backend/controller/AuthControllerTest.java     |  68 +++
+ 11 files changed, 1129 insertions(+), 5 deletions(-)
+EXIT=0

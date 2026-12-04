@@ -1,0 +1,12 @@
+  tabla   | registros 
+----------+-----------
+ mesa     |        13
+ pago     |         0
+ pedido   |         0
+ producto |         5
+ terminal |         2
+ turno    |         2
+ usuario  |         5
+(7 filas)
+
+EXIT=0

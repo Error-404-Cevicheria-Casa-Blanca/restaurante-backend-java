@@ -1,0 +1,6 @@
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+List of devices attached
+
+NO_VERIFICADO: sin tablet fisica conectada por USB para adb install -r -d
+EXIT=0

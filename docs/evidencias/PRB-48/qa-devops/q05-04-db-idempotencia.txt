@@ -1,0 +1,11 @@
+ total_pedidos | request_ids_unicos | duplicados 
+---------------+--------------------+------------
+            97 |                 97 |          0
+(1 fila)
+
+  tipo   |  estado   | count 
+---------+-----------+-------
+ COMANDA | PENDIENTE |    97
+(1 fila)
+
+EXIT=0

@@ -1,0 +1,42 @@
+=== 1) HEALTHCHECK ===
+{
+  "status": "UP",
+  "db": "UP",
+  "version": "0.2.0",
+  "uptime_seg": 53
+}
+DELETE 2
+
+=== 2) VERIFICACION H5 (/auth/me multi-terminal) ===
+tokenA.terminal = TERM-01   # esperado TERM-01
+tokenB.terminal = TERM-02   # esperado TERM-02
+
+=== 3) TABLA sesion_mozo ANTES DE LOGOUT (ambas sesiones activas con fin IS NULL) ===
+ id | username | terminal |            inicio             | fin 
+----+----------+----------+-------------------------------+-----
+ 37 | mozo_01  | TERM-01  | 2026-11-30 17:02:25.740284-05 | 
+ 38 | mozo_01  | TERM-02  | 2026-11-30 17:02:25.9617-05   | 
+(2 filas)
+
+
+=== 4a) VERIFICACION H6 - LLAMADA 1: POST /auth/logout SOLO CON tokenA (TERM-01) ===
+Se cierra UNICAMENTE la sesion de TERM-01; la sesion de TERM-02 permanece con fin IS NULL:
+
+ id | username | terminal |            inicio             |              fin              
+----+----------+----------+-------------------------------+-------------------------------
+ 37 | mozo_01  | TERM-01  | 2026-11-30 17:02:25.740284-05 | 2026-11-30 17:02:26.313529-05
+ 38 | mozo_01  | TERM-02  | 2026-11-30 17:02:25.9617-05   | 
+(2 filas)
+
+GET /auth/me con tokenB tras logout de tokenA sigue activo -> terminal = TERM-02
+
+=== 4b) VERIFICACION H6 - LLAMADA 2: POST /auth/logout CON tokenB (TERM-02) ===
+Segunda llamada independiente para cerrar la sesion de TERM-02:
+
+ id | username | terminal |            inicio             |              fin              
+----+----------+----------+-------------------------------+-------------------------------
+ 37 | mozo_01  | TERM-01  | 2026-11-30 17:02:25.740284-05 | 2026-11-30 17:02:26.313529-05
+ 38 | mozo_01  | TERM-02  | 2026-11-30 17:02:25.9617-05   | 2026-11-30 17:02:26.499053-05
+(2 filas)
+
+EXIT=0

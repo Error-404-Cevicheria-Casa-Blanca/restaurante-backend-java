@@ -1,0 +1,18 @@
+=== [PRB-65/PRB-72] Iniciando Rollback de Produccion - Restaurante Casa Blanca ===
+[2/5] Artefacto .jar restaurado desde C:\CasaBlanca\releases\restaurante-backend-v2.0.0-prev.jar
+[3/5] Ejecutando restore de base de datos desde C:\CasaBlanca\backups\db\casablanca_20261130_152255.dump hacia 'casablanca'...
+=== [PRB-66] Iniciando Restore desde C:\CasaBlanca\backups\db\casablanca_20261130_152255.dump hacia BD 'casablanca' ===
+Verificando integridad de tablas restauradas en 'casablanca'...
+  tabla   | registros 
+----------+-----------
+ mesa     |        13
+ usuario  |         5
+ producto |         5
+ pedido   |         0
+ pago     |         0
+(5 filas)
+
+=== Restore y verificacion completados ===
+[4/5] Sin rollback de APK solicitado.
+El servicio aun esta inicializando o requiere verificacion manual en http://localhost:8080/api/v1/health
+EXIT=0

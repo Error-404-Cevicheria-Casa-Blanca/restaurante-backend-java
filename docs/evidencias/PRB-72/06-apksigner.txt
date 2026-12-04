@@ -1,0 +1,39 @@
+=== apksigner verify --print-certs --verbose (app-release-TERM01.apk) ===
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=PRB-95 E2E, OU=Error404, O=La Casa Blanca, L=Cajamarca, ST=Cajamarca, C=PE
+Signer #1 certificate SHA-256 digest: 39fcf0faa330bda113375eb08214c1e3e192d735e5e834d74bb4671225e216d7
+Signer #1 certificate SHA-1 digest: 52051181cab66770a147c8cf6d7a0aba60c35209
+Signer #1 certificate MD5 digest: 091776bacdafeb22e75c97829fd73b30
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 0c2f006ea6c0c42a02a737c6a60ce891175cd2dc5863ae988c9fd42a1b66a8e0
+Signer #1 public key SHA-1 digest: 16d706d46480eb469c1c87d69ac1a2c5dea14ec3
+Signer #1 public key MD5 digest: d99495f6554e20f0a59cf4baae34f0e9
+EXIT=0
+
+=== apksigner verify --print-certs --verbose (app-release-TERM02.apk) ===
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=PRB-95 E2E, OU=Error404, O=La Casa Blanca, L=Cajamarca, ST=Cajamarca, C=PE
+Signer #1 certificate SHA-256 digest: 39fcf0faa330bda113375eb08214c1e3e192d735e5e834d74bb4671225e216d7
+Signer #1 certificate SHA-1 digest: 52051181cab66770a147c8cf6d7a0aba60c35209
+Signer #1 certificate MD5 digest: 091776bacdafeb22e75c97829fd73b30
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 0c2f006ea6c0c42a02a737c6a60ce891175cd2dc5863ae988c9fd42a1b66a8e0
+Signer #1 public key SHA-1 digest: 16d706d46480eb469c1c87d69ac1a2c5dea14ec3
+Signer #1 public key MD5 digest: d99495f6554e20f0a59cf4baae34f0e9
+EXIT=0

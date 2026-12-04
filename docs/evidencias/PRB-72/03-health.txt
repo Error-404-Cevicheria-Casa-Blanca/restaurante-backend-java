@@ -1,0 +1,8 @@
+=== GET http://localhost:8080/api/v1/health ===
+{"status":"UP","db":"UP","version":"0.2.0","uptime_seg":25}
+HTTP_STATUS=200
+
+=== GET http://localhost:8080/api/v1/version ===
+{"version":"0.2.0","servicio":"restaurante-backend-java","entorno":"produccion-lan"}
+HTTP_STATUS=200
+EXIT=0
