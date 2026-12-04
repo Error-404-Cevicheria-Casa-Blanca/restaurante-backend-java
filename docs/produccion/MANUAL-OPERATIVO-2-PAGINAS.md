@@ -1,49 +1,54 @@
-# Manual Operativo Rápido (2 Páginas) y Plan de Contingencia — Cevichería La Casa Blanca (PRB-71)
+# Manual Operativo Rápido (2 Páginas) y Plan de Contingencia Cloud — Cevichería La Casa Blanca (PRB-71)
 
 ---
 
-## PÁGINA 1: OPERACIÓN DIARIA EN SALÓN, COCINA Y CAJA
+## PÁGINA 1: OPERACIÓN DIARIA EN SALÓN, COCINA Y CAJA (ENTORNO CLOUD HTTPS)
 
-### 1. Apertura del Local (10:30 AM)
-1. Encender la **PC Central de Caja** (conectada a la UPS) y el **Router Wi-Fi LAN**.
-2. Los servicios `CasaBlancaPostgres`, `CasaBlancaBackendJava` (`:8080`) y `CasaBlancaAdminDjango` (`:8000`) inician automáticamente con Windows.
-3. Verificar en el navegador de Caja `http://localhost:8000` e iniciar la **Sesión de Caja** con el monto inicial de sencillo.
-4. Verificar que la impresora térmica de 80 mm tenga rollo de papel y luz de estado encendida (`READY`).
+### 1. Acceso y Apertura del Turno
+1. Verificar conectividad a Internet estable en la estación de Caja/Cocina y en los **2 celulares Android** de salón (`TERM-01` y `TERM-02`).
+2. Abrir en el navegador el **Panel Administrativo / KDS / Caja**:
+   - **URL pública HTTPS:** `https://casablanca-expo.duckdns.org/`
+   - **Verificación de salud del sistema:** `https://casablanca-expo.duckdns.org/health` (debe responder `status: "UP"`, `db: "UP"`).
+   - **Acceso al panel:** ingresar con el usuario administrador y `<PASSWORD_PANEL>` (entregada por canal privado).
+3. Iniciar la **Sesión de Caja** con el monto inicial de sencillo.
+4. Verificar el **Visor Virtual de Tickets (ESC/POS 9100)** en `<URL_VISOR_PRIVADA>` *(nota: para la exposición se usa receptor virtual; la impresora térmica física `PRB-110` queda declarada como `NO VERIFICADO`)*.
 
-### 2. Flujo del Mozo en Tablet Android
-1. **Ingreso Rápido:** Digitar su **PIN de 4 dígitos** (cuidado: 5 intentos fallidos bloquean la cuenta por 15 minutos; el Administrador puede desbloquearla).
+### 2. Flujo del Mozo en Celular Android (`TERM-01` / `TERM-02`)
+1. **Ingreso Rápido:** Ingresar con usuario (`mozo_01` / `mozo_02`) y `<PIN_MOZO>` de 4 dígitos (5 intentos fallidos bloquean la cuenta por 15 minutos; el Administrador puede desbloquearla desde el panel).
 2. **Abrir Mesa y Enviar Comanda:**
-   - Seleccionar una mesa `LIBRE` (verde) entre las **13 mesas**.
-   - Agregar platos y bebidas, eligiendo **modificadores** (`Sin cebolla`, `Extra ají`, etc.) si el cliente lo solicita.
-   - Pulsar **Enviar Comanda**. El pedido viaja automáticamente a las pantallas KDS de **Cocina** y **Bar**.
+   - Seleccionar una mesa `LIBRE` (verde) entre las **13 mesas** (7 en Primer piso, 6 en Segundo piso).
+   - Agregar platos y bebidas, eligiendo **modificadores** (`Sin cebolla`, `Extra ají`, etc.) y notas si el cliente lo solicita.
+   - Pulsar **Enviar Comanda**. El pedido viaja por HTTPS a `https://casablanca-expo.duckdns.org/api/v1/pedidos`, aparece en el KDS de **Cocina/Bar** y encola el ticket en el receptor virtual (`PENDIENTE → IMPRESO`).
 3. **Operaciones Especiales de Mesa:**
-   - **Dividir Cuenta:** Permite separar ítems en una sub-cuenta independiente para cobro individual.
-   - **Fusionar / Transferir:** Permite unir dos mesas o mudar a los clientes a otra mesa libre sin perder el historial.
-   - **Pedido Para Llevar:** Usar el botón **Nuevo Pedido Para Llevar**, ingresando el nombre del cliente sin ocupar mesas del salón.
+   - **Dividir Cuenta:** Separa ítems en una sub-cuenta independiente para cobro individual.
+   - **Fusionar / Transferir:** Une dos mesas o traslada a los clientes a otra mesa libre conservando la trazabilidad.
+   - **Pedido Para Llevar:** Botón **Nuevo Pedido Para Llevar**, ingresando el nombre del cliente sin ocupar las 13 mesas físicas.
 4. **Pre-Cuenta y Cobro:**
-   - Pulsar **Solicitar Pre-Cuenta** (`POST /api/v1/mesas/{id}/precuenta`). Si la impresora no tenía papel, colocar rollo y pulsar **Reimprimir**.
-   - Registrar el cobro (`EFECTIVO`, `YAPE`, `PLIN` o `TARJETA`). La mesa vuelve automáticamente a estado `LIBRE`.
+   - Pulsar **Solicitar Pre-Cuenta** (`POST /api/v1/mesas/{id}/precuenta`). Verificar el ticket en `<URL_VISOR_PRIVADA>`. Si ocurre un error de envío, pulsar **Reimprimir**.
+   - Registrar el cobro (`EFECTIVO`, `YAPE`, `PLIN` o `TARJETA`, incluyendo pagos mixtos). La mesa vuelve automáticamente a estado `LIBRE`.
 
-### 3. Cierre del Turno (11:30 PM)
-1. Realizar el **Arqueo y Cierre de Caja** en el panel comparando efectivo físico vs. `monto_esperado`.
-2. A las **23:30**, el sistema ejecuta automáticamente el backup diario (`CasaBlanca-DailyBackup`) en `C:\CasaBlanca\backups`.
+### 3. Cierre del Turno
+1. Realizar el **Arqueo y Cierre de Caja** en `https://casablanca-expo.duckdns.org/` comparando efectivo físico vs. `monto_esperado`.
+2. El servidor cloud ejecuta respaldo periódico de PostgreSQL (`pg_dump -Fc`) en el VPS con verificación de restauración en `casablanca_restore_test`.
 
 ---
 
-## PÁGINA 2: PLAN DE CONTINGENCIA EN PAPEL Y CONTACTOS DE SOPORTE
+## PÁGINA 2: PLAN DE CONTINGENCIA CLOUD Y CONTACTOS DE SOPORTE
 
-### 1. Qué hacer ante incidentes en pleno servicio
+### 1. Qué hacer ante incidentes en pleno servicio o exposición
 
 | Incidente | Acción Inmediata (Menos de 1 minuto) | Recuperación |
 |---|---|---|
-| **Impresora sin papel o apagada** | La comanda **NO se pierde ni se bloquea**. Reemplazar rollo / encender impresora y tocar **Reimprimir Pre-Cuenta** en la tablet. | Inmediata desde la tablet. |
-| **Microcorte de Wi-Fi en salón** | La tablet reintenta con el mismo código único (`Idempotency-Key`) sin duplicar platos en cocina. | Automática al reconectar Wi-Fi. |
-| **Corte de energía eléctrica en la cuadra** | La **UPS** mantiene encendidos el Router Wi-Fi y la PC Central durante **25–30 minutos** para cerrar cobros activos. | Si el corte supera 20 min, pasar a **Talonario Físico de Contingencia** numerado en Caja. |
-| **Reinicio de emergencia de servicios** | En el escritorio de la PC Central, ejecutar como Administrador `C:\CasaBlanca\scripts\deploy\install-windows-services.ps1` o reiniciar `CasaBlancaBackendJava` en `services.msc`. | Menos de 10 segundos. |
+| **Microcorte de Internet en celular** | La app muestra banner offline y encola el pedido en el outbox local con `Idempotency-Key` (`client_request_id`), sin duplicar platos al reconectar. | Automática al recuperar Wi-Fi o datos móviles. |
+| **Caída total de Internet / Cloud no responde** | 1) Verificar `https://casablanca-expo.duckdns.org/health` desde datos móviles. 2) En servicio real, pasar a **Talonario Físico de Contingencia** numerado en Caja y anotar comandas en papel/teléfono. 3) En exposición, presentar el respaldo offline (capturas, tickets `.html`/`.txt` y video del ensayo) declarando la contingencia sin improvisar datos. | Al restablecerse Internet/cloud, regularizar los cobros pendientes en Caja. |
+| **Servicio caído en el VPS (502 / 503)** | El responsable de infraestructura revisa `docker compose ps` y `docker compose logs --tail=100 java django worker receptor caddy` en el VPS y ejecuta `docker compose restart <servicio>`. | Menos de 60 segundos; verificar `GET /health` en `200 UP/UP`. |
+| **Fallo del receptor virtual de impresión** | La comanda **NO se pierde ni se bloquea**. Reiniciar contenedores `receptor` y `worker` en el VPS y pulsar **Reimprimir** desde el celular. | Inmediata; confirmar transición `PENDIENTE → IMPRESO`. |
+| **Fallo de un celular de salón** | Continuar operando desde el segundo celular de respaldo (`TERM-02` / `TERM-01`) o reinstalar el APK release firmado por USB. | Inmediata con el segundo equipo. |
 
-### 2. Directorio de Soporte Técnico (War Room & Post Go-Live)
+### 2. Directorio de Soporte Técnico (War Room & Exposición)
 
-- **Líder Técnico / Backend & Infraestructura:** Max Erick Muñoz Paredes (`max.munoz@tecsup.edu.pe`)
-- **Base de Datos & Backoffice Django:** Jerardo Cutipa (`jerardo.cutipa@tecsup.edu.pe`)
-- **App Móvil Android (Tablets Salón):** David Gabriel Rojas García (`david.rojas.g@tecsup.edu.pe`) y Julio Alexander Pérez Muñoz (`julio.perez.m@tecsup.edu.pe`)
-- **Horario de Cobertura Directa (War Room):** 21/11 al 24/11 (Presencial y remoto en horario completo de atención).
+- **Backend Java / VPS Cloud / HTTPS:** Max Erick Muñoz Paredes (`max.munoz@tecsup.edu.pe`)
+- **Base de Datos / Panel Django / Receptor Virtual:** Jerardo Cutipa (`jerardo.cutipa@tecsup.edu.pe`)
+- **App Móvil Android (Celulares Salón):** David Gabriel Rojas García (`david.rojas.g@tecsup.edu.pe`)
+- **QA / DevOps / UAT / Release:** Julio Alexander Pérez Muñoz (`julio.perez.m@tecsup.edu.pe`)
+- **Cobertura War Room:** Guardia activa previa y durante la exposición (soporte remoto y presencial).

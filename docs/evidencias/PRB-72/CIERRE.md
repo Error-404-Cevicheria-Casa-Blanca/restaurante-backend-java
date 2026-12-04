@@ -2,10 +2,13 @@
 
 - **Issue Jira:** `PRB-72`
 - **Responsable:** Julio Alexander Pérez Muñoz
-- **Rama:** `docs/PRB-72-46-ajustes-seguimiento` (seguimiento sobre `develop` tras PR #17)
-- **Estado:** PARCIALMENTE VERIFICADO (Rollback de backend y PostgreSQL 17.12 verificado `[x]`; rollback de APK en tablet física pendiente `[ ]` / `NO VERIFICADO`)
+- **Rama:** `docs/PRB-70-71-72-cierre-cloud` (actualización cloud sobre `develop`)
+- **Estado:** PARCIALMENTE VERIFICADO (Rollback de backend y PostgreSQL 17.12 verificado `[x]`; rollback cloud en VPS y downgrade APK `vc3 → vc2` en celular físico pendientes `[ ]` / `NO VERIFICADO`)
 
-> **Decisión técnica de alineación (Versión y PostgreSQL):** Aunque el handoff inicial de `PRB-46` mencionaba `v0.1.0` y documentación previa referenciaba PostgreSQL 16, el equipo definió **`v2.0.0-prod`** como versión oficial de Go-Live y validó la compatibilidad y todas las evidencias crudas sobre **PostgreSQL 17.12** instalado en el entorno Windows de producción/QA.
+> **Decisión técnica de alineación (Versión, `/version` y PostgreSQL):**
+> - El tag `v2.0.0-prod` se mantiene intacto en los 3 repositorios; el release de exposición cloud adopta `v2.1.0-cloud` (borrador en `docs/produccion/RELEASE-NOTES-v2.1.0-cloud.md`) sobre **PostgreSQL 17.12 / `postgres:17`**.
+> - El valor `"version": "0.2.0"` devuelto por `GET /api/v1/version` y `GET /api/v1/health` corresponde a la versión interna del artefacto en `HealthController.java`, independiente del tag Git de release.
+> - La suite Java cuenta con **`125` pruebas** tras PR #20 (`117` en la evidencia inicial `00-backend-verify.txt`) y la carga Q05 registró **`p95 = 57 ms`** (`q05-01-locust-run.txt`, `648` reqs, `0` fallos, `0` duplicados).
 
 ---
 
