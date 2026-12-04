@@ -1,6 +1,0 @@
-=== RESUMEN COBERTURA JACOCO SUITE COMPLETA PRB-118 (2026-12-03 19:08:35 -05:00) ===
-Tests ejecutados: 122 (0 fallos, 0 errores)
-Clases analizadas: 72
-Instrucciones: 10022/12487 (80.26%)
-Lineas:        2428/3100 (78.32%)
-Ramas:         710/1209 (58.73%)

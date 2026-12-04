@@ -1,19 +1,254 @@
-=== VERIFICACION CLOUD HTTPS H5/H6 (2026-12-03 19:06:29 -05:00) ===
-Endpoint base: https://casablanca-expo.duckdns.org
-GET /health -> 200 {"status": "UP", "db": "UP", "version": "0.2.0", "uptime_seg": 31152}
-GET /version -> 200 {"version": "0.2.0", "servicio": "restaurante-backend-java", "entorno": "produccion-lan"}
+$ curl.exe -i -s https://casablanca-expo.duckdns.org/health
+HTTP/1.1 200 OK
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Content-Type: application/json
+Date: Fri, 04 Dec 2026 01:42:55 GMT
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: same-origin
+Referrer-Policy: same-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Frame-Options: DENY
+X-Xss-Protection: 0
+Transfer-Encoding: chunked
 
-1) Login simultaneo del mismo usuario (mozo_01) en 2 terminales fisicas:
-   Celular 1 (TERM-01) JWT claims: {"jti": "<REDACTED_JTI>", "sub": "3", "nombre": "mozo_01", "rol": "MOZO", "iat": 1796342791, "exp": 1796385991, "sesion_id": 27, "terminal_codigo": "TERM-01"}
-   Celular 2 (TERM-02) JWT claims: {"jti": "<REDACTED_JTI>", "sub": "3", "nombre": "mozo_01", "rol": "MOZO", "iat": 1796342791, "exp": 1796385991, "sesion_id": 28, "terminal_codigo": "TERM-02"}
+{"status":"UP","db":"UP","version":"0.2.0","uptime_seg":36937}
+EXIT=0
 
-2) Verificacion H5 — GET /api/v1/auth/me aislado por token:
-   Celular 1 /auth/me -> terminal: {"id": 1, "codigo": "TERM-01", "nombre": "Tablet Salón Principal"}
-   Celular 2 /auth/me -> terminal: {"id": 2, "codigo": "TERM-02", "nombre": "Tablet Segundo Piso / Terraza"}
+$ curl.exe -i -s https://casablanca-expo.duckdns.org/version
+HTTP/1.1 200 OK
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Content-Type: application/json
+Date: Fri, 04 Dec 2026 01:42:55 GMT
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: same-origin
+Referrer-Policy: same-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Frame-Options: DENY
+X-Xss-Protection: 0
+Transfer-Encoding: chunked
 
-3) Verificacion H6 — POST /api/v1/auth/logout cierra SesionMozo individual:
-   POST /auth/logout (Celular 1) -> HTTP 204
-   GET /auth/me (Celular 1 revocado) -> HTTP 401
-   GET /auth/me (Celular 2 sigue activo) -> HTTP 200 terminal={"id": 2, "codigo": "TERM-02", "nombre": "Tablet Segundo Piso / Terraza"}
-   POST /auth/logout (Celular 2) -> HTTP 204
-   Login posterior sin terminal_codigo -> usuario.terminal = None (confirma fin != NULL en sesion_mozo)
+{"version":"0.2.0","servicio":"restaurante-backend-java","entorno":"produccion-lan"}
+EXIT=0
+
+$ curl.exe -i -s -H Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJqdGkiOiJkY2MwNzcwYi0wNzZjLTRlN2QtOTQ2ZS0zYzQ0NWYxZjg4YjciLCJzdWIiOiIzIiwibm9tYnJlIjoibW96b18wMSIsInJvbCI6Ik1PWk8iLCJpYXQiOjE3OTYzNDg1NzEsImV4cCI6MTc5NjM5MTc3MSwic2VzaW9uX2lkIjozMSwidGVybWluYWxfY29kaWdvIjoiVEVSTS0wMSJ9.<REDACTED_SIG_TERM01> https://casablanca-expo.duckdns.org/api/v1/auth/me
+HTTP/1.1 200 OK
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Content-Type: application/json
+Date: Fri, 04 Dec 2026 01:42:56 GMT
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: same-origin
+Referrer-Policy: same-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Frame-Options: DENY
+X-Xss-Protection: 0
+Transfer-Encoding: chunked
+
+{"usuario_id":"3","roles":[{"authority":"ROLE_MOZO"}],"usuario":{"id":3,"nombre":"mozo_01","rol":"MOZO","nombre_visible":"Mozo Salón (Piso 1)","turno":{"id":2,"nombre":"Tarde","inicio":"16:00","fin":"23:30"},"terminal":{"id":1,"codigo":"TERM-01","nombre":"Tablet Salón Principal"}},"turno":{"id":2,"nombre":"Tarde","inicio":"16:00","fin":"23:30"},"terminal":{"id":1,"codigo":"TERM-01","nombre":"Tablet Salón Principal"},"fecha_hora_servidor":"2026-12-03T20:42:56.301771033-05:00"}
+EXIT=0
+
+$ curl.exe -i -s -H Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJqdGkiOiIzNGU4NWUwOS05M2I0LTQ5ZWYtYmE5Yi1hZjIzNDFlNGM0ZjUiLCJzdWIiOiIzIiwibm9tYnJlIjoibW96b18wMSIsInJvbCI6Ik1PWk8iLCJpYXQiOjE3OTYzNDg1NzIsImV4cCI6MTc5NjM5MTc3Miwic2VzaW9uX2lkIjozMiwidGVybWluYWxfY29kaWdvIjoiVEVSTS0wMiJ9.<REDACTED_SIG_TERM02> https://casablanca-expo.duckdns.org/api/v1/auth/me
+HTTP/1.1 200 OK
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Content-Type: application/json
+Date: Fri, 04 Dec 2026 01:42:56 GMT
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: same-origin
+Referrer-Policy: same-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Frame-Options: DENY
+X-Xss-Protection: 0
+Transfer-Encoding: chunked
+
+{"usuario_id":"3","roles":[{"authority":"ROLE_MOZO"}],"usuario":{"id":3,"nombre":"mozo_01","rol":"MOZO","nombre_visible":"Mozo Salón (Piso 1)","turno":{"id":2,"nombre":"Tarde","inicio":"16:00","fin":"23:30"},"terminal":{"id":2,"codigo":"TERM-02","nombre":"Tablet Segundo Piso / Terraza"}},"turno":{"id":2,"nombre":"Tarde","inicio":"16:00","fin":"23:30"},"terminal":{"id":2,"codigo":"TERM-02","nombre":"Tablet Segundo Piso / Terraza"},"fecha_hora_servidor":"2026-12-03T20:42:56.872620785-05:00"}
+EXIT=0
+
+$ curl.exe -i -s -X POST -H Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJqdGkiOiJkY2MwNzcwYi0wNzZjLTRlN2QtOTQ2ZS0zYzQ0NWYxZjg4YjciLCJzdWIiOiIzIiwibm9tYnJlIjoibW96b18wMSIsInJvbCI6Ik1PWk8iLCJpYXQiOjE3OTYzNDg1NzEsImV4cCI6MTc5NjM5MTc3MSwic2VzaW9uX2lkIjozMSwidGVybWluYWxfY29kaWdvIjoiVEVSTS0wMSJ9.<REDACTED_SIG_TERM01> https://casablanca-expo.duckdns.org/api/v1/auth/logout
+HTTP/1.1 204 No Content
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Date: Fri, 04 Dec 2026 01:42:57 GMT
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: same-origin
+Referrer-Policy: same-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Frame-Options: DENY
+X-Xss-Protection: 0
+
+
+EXIT=0
+
+$ curl.exe -i -s -H Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJqdGkiOiJkY2MwNzcwYi0wNzZjLTRlN2QtOTQ2ZS0zYzQ0NWYxZjg4YjciLCJzdWIiOiIzIiwibm9tYnJlIjoibW96b18wMSIsInJvbCI6Ik1PWk8iLCJpYXQiOjE3OTYzNDg1NzEsImV4cCI6MTc5NjM5MTc3MSwic2VzaW9uX2lkIjozMSwidGVybWluYWxfY29kaWdvIjoiVEVSTS0wMSJ9.<REDACTED_SIG_TERM01> https://casablanca-expo.duckdns.org/api/v1/auth/me
+HTTP/1.1 401 Unauthorized
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Content-Length: 61
+Content-Type: application/json;charset=UTF-8
+Date: Fri, 04 Dec 2026 01:42:58 GMT
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: same-origin
+Referrer-Policy: same-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Frame-Options: DENY
+X-Xss-Protection: 0
+
+{"mensaje": "No autorizado: Token JWT requerido o inválido"}
+EXIT=0
+
+$ curl.exe -i -s -H Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJqdGkiOiIzNGU4NWUwOS05M2I0LTQ5ZWYtYmE5Yi1hZjIzNDFlNGM0ZjUiLCJzdWIiOiIzIiwibm9tYnJlIjoibW96b18wMSIsInJvbCI6Ik1PWk8iLCJpYXQiOjE3OTYzNDg1NzIsImV4cCI6MTc5NjM5MTc3Miwic2VzaW9uX2lkIjozMiwidGVybWluYWxfY29kaWdvIjoiVEVSTS0wMiJ9.<REDACTED_SIG_TERM02> https://casablanca-expo.duckdns.org/api/v1/auth/me
+HTTP/1.1 200 OK
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Content-Type: application/json
+Date: Fri, 04 Dec 2026 01:42:58 GMT
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: same-origin
+Referrer-Policy: same-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Frame-Options: DENY
+X-Xss-Protection: 0
+Transfer-Encoding: chunked
+
+{"usuario_id":"3","roles":[{"authority":"ROLE_MOZO"}],"usuario":{"id":3,"nombre":"mozo_01","rol":"MOZO","nombre_visible":"Mozo Salón (Piso 1)","turno":{"id":2,"nombre":"Tarde","inicio":"16:00","fin":"23:30"},"terminal":{"id":2,"codigo":"TERM-02","nombre":"Tablet Segundo Piso / Terraza"}},"turno":{"id":2,"nombre":"Tarde","inicio":"16:00","fin":"23:30"},"terminal":{"id":2,"codigo":"TERM-02","nombre":"Tablet Segundo Piso / Terraza"},"fecha_hora_servidor":"2026-12-03T20:42:58.868620897-05:00"}
+EXIT=0
+
+$ curl.exe -i -s -X POST -H Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJqdGkiOiIzNGU4NWUwOS05M2I0LTQ5ZWYtYmE5Yi1hZjIzNDFlNGM0ZjUiLCJzdWIiOiIzIiwibm9tYnJlIjoibW96b18wMSIsInJvbCI6Ik1PWk8iLCJpYXQiOjE3OTYzNDg1NzIsImV4cCI6MTc5NjM5MTc3Miwic2VzaW9uX2lkIjozMiwidGVybWluYWxfY29kaWdvIjoiVEVSTS0wMiJ9.<REDACTED_SIG_TERM02> https://casablanca-expo.duckdns.org/api/v1/auth/logout
+HTTP/1.1 204 No Content
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Date: Fri, 04 Dec 2026 01:42:59 GMT
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: same-origin
+Referrer-Policy: same-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Frame-Options: DENY
+X-Xss-Protection: 0
+
+
+EXIT=0
+
+$ curl.exe -i -s -X POST https://casablanca-expo.duckdns.org/api/v1/auth/pin -H Content-Type:application/json -d '{"usuario":"mozo_01","pin":"<REDACTED_PIN>"}'
+HTTP/1.1 200 OK
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Content-Type: application/json
+Date: Fri, 04 Dec 2026 01:43:00 GMT
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: same-origin
+Referrer-Policy: same-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Vary: Accept-Encoding
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Frame-Options: DENY
+X-Xss-Protection: 0
+Transfer-Encoding: chunked
+
+{"token":"eyJhbGciOiJIUzUxMiJ9.eyJqdGkiOiIwMWJlNWI1ZC00ZDc2LTRkMTYtYTI4Ny0xNzgzOTE1YWYwNWMiLCJzdWIiOiIzIiwibm9tYnJlIjoibW96b18wMSIsInJvbCI6Ik1PWk8iLCJpYXQiOjE3OTYzNDg1ODAsImV4cCI6MTc5NjM5MTc4MH0.<REDACTED_SIG_NOTERM>","tipo":"Bearer","usuario":{"id":3,"nombre":"mozo_01","rol":"MOZO","nombre_visible":"Mozo Salón (Piso 1)","turno":{"id":2,"nombre":"Tarde","inicio":"16:00","fin":"23:30"},"terminal":null},"fecha_hora_servidor":"2026-12-03T20:43:00.490706483-05:00"}
+EXIT=0
+
+$ curl.exe -i -s -X POST -H Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJqdGkiOiIwMWJlNWI1ZC00ZDc2LTRkMTYtYTI4Ny0xNzgzOTE1YWYwNWMiLCJzdWIiOiIzIiwibm9tYnJlIjoibW96b18wMSIsInJvbCI6Ik1PWk8iLCJpYXQiOjE3OTYzNDg1ODAsImV4cCI6MTc5NjM5MTc4MH0.<REDACTED_SIG_NOTERM> https://casablanca-expo.duckdns.org/api/v1/auth/logout
+HTTP/1.1 204 No Content
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Date: Fri, 04 Dec 2026 01:43:01 GMT
+Expires: 0
+Pragma: no-cache
+Referrer-Policy: same-origin
+Referrer-Policy: same-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Frame-Options: DENY
+X-Xss-Protection: 0
+
+
+EXIT=0

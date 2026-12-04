@@ -452,6 +452,10 @@ public class PedidoService {
         Pedido pedido = pedidoRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Pedido no encontrado con ID: " + id));
 
+        if (nuevoEstado == EstadoPedido.ANULADO) {
+            validarAutorizacionAnulacion(pedido, username);
+        }
+
         EstadoPedido estadoAnterior = pedido.getEstado();
         if (estadoAnterior == EstadoPedido.COBRADO || estadoAnterior == EstadoPedido.ANULADO) {
             throw new ConflictoOperacionException(
@@ -477,6 +481,8 @@ public class PedidoService {
         }
         Pedido pedido = pedidoRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Pedido no encontrado con ID: " + id));
+
+        validarAutorizacionAnulacion(pedido, username);
 
         EstadoPedido estadoAnterior = pedido.getEstado();
         if (estadoAnterior == EstadoPedido.COBRADO) {
@@ -511,6 +517,8 @@ public class PedidoService {
         }
         Pedido pedido = pedidoRepository.findById(pedidoId)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Pedido no encontrado con ID: " + pedidoId));
+
+        validarAutorizacionAnulacion(pedido, username);
 
         EstadoPedido estadoActual = pedido.getEstado();
         if (estadoActual == EstadoPedido.COBRADO || estadoActual == EstadoPedido.ANULADO) {
@@ -1039,6 +1047,38 @@ public class PedidoService {
             }
         }
         return mods;
+    }
+
+    private void validarAutorizacionAnulacion(Pedido pedido, String username) {
+        if (username == null || username.isBlank() || usuarioRepository == null) {
+            return;
+        }
+        Usuario solicitante;
+        try {
+            Integer userId = Integer.parseInt(username.trim());
+            solicitante = usuarioRepository.findById(userId).orElse(null);
+        } catch (NumberFormatException e) {
+            solicitante = usuarioRepository.findByUsername(username.trim()).orElse(null);
+        }
+        if (solicitante == null || solicitante.getRol() == null) {
+            return;
+        }
+        if (!"MOZO".equalsIgnoreCase(solicitante.getRol().getNombre())) {
+            return;
+        }
+        Integer solicitanteId = solicitante.getId();
+        boolean esMozoDelPedido = pedido.getMozo() != null
+                && solicitanteId != null
+                && solicitanteId.equals(pedido.getMozo().getId());
+        boolean esMozoDeLaMesa = pedido.getMesa() != null
+                && pedido.getMesa().getMozo() != null
+                && solicitanteId != null
+                && solicitanteId.equals(pedido.getMesa().getMozo().getId());
+        if (!esMozoDelPedido && !esMozoDeLaMesa) {
+            throw new org.springframework.security.access.AccessDeniedException(
+                    "Acceso denegado: un MOZO solo puede anular pedidos de su propia mesa o autoría"
+            );
+        }
     }
 
     private void verificarYLiberarMesaSiSinPedidosActivos(Mesa mesa) {
